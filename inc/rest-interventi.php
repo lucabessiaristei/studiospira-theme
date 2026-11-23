@@ -1,0 +1,90 @@
+<?php
+
+// REST API for interventi. ACF fields come through show_in_rest on their groups;
+// here the gallery meta and Polylang language/translation linking, which free
+// Polylang doesn't expose over REST. Usage: docs/api-interventi.md
+
+if (!defined('ABSPATH')) exit;
+
+add_action('init', function() {
+    register_post_meta('interventi', 'galleria', [
+        'type'              => 'array',
+        'single'            => true,
+        'show_in_rest'      => ['schema' => ['type' => 'array', 'items' => ['type' => 'integer']]],
+        'sanitize_callback' => fn($ids) => array_values(array_filter(array_map('absint', (array) $ids))),
+        'auth_callback'     => fn($allowed, $key, $post_id) => current_user_can('edit_post', $post_id),
+    ]);
+});
+
+function sp_rest_pll_ready() {
+    return function_exists('pll_set_post_language') && function_exists('pll_save_post_translations');
+}
+
+add_action('rest_api_init', function() {
+    if (!sp_rest_pll_ready()) return;
+
+    register_rest_field('interventi', 'lang', [
+        'get_callback' => fn($post) => pll_get_post_language($post['id']) ?: null,
+        'schema'       => ['type' => 'string', 'description' => 'Language slug (it, en). Defaults to Italian on create.'],
+    ]);
+
+    register_rest_field('interventi', 'translation_of', [
+        'get_callback' => fn($post) => sp_intervento_source($post['id']),
+        'schema'       => ['type' => 'integer', 'description' => 'ID of the Italian intervento this one translates.'],
+    ]);
+
+    register_rest_field('interventi', 'translations', [
+        'get_callback' => fn($post) => (object) pll_get_post_translations($post['id']),
+        'schema'       => ['type' => 'object', 'readonly' => true, 'description' => 'Language slug => post ID.'],
+    ]);
+});
+
+// validate before the post is written, so a bad request creates nothing
+add_filter('rest_pre_insert_interventi', function($prepared, $request) {
+    if (!sp_rest_pll_ready()) return $prepared;
+
+    $default = pll_default_language();
+    $post_id = (int) $request['id'];
+    $lang    = $request->has_param('lang') ? (string) $request['lang'] : null;
+
+    if ($lang !== null && !in_array($lang, pll_languages_list(['fields' => 'slug']), true)) {
+        return new WP_Error('sp_invalid_lang', "Unknown language '$lang'.", ['status' => 400]);
+    }
+
+    if ($request->has_param('translation_of')) {
+        $source = (int) $request['translation_of'];
+        if (get_post_type($source) !== 'interventi' || pll_get_post_language($source) !== $default) {
+            return new WP_Error('sp_invalid_source', 'translation_of must be the ID of an Italian intervento.', ['status' => 400]);
+        }
+
+        $target = $lang ?? ($post_id ? pll_get_post_language($post_id) : $default);
+        if ($target === $default) {
+            return new WP_Error('sp_invalid_lang', 'A translation needs lang set to a non-Italian language.', ['status' => 400]);
+        }
+
+        $existing = pll_get_post($source, $target);
+        if ($existing && $existing !== $post_id) {
+            return new WP_Error('sp_translation_exists', "Intervento $source already has a '$target' translation: $existing.", ['status' => 409]);
+        }
+    }
+
+    return $prepared;
+}, 10, 2);
+
+add_action('rest_after_insert_interventi', function($post, $request, $creating) {
+    if (!sp_rest_pll_ready()) return;
+
+    if ($request->has_param('lang')) {
+        pll_set_post_language($post->ID, $request['lang']);
+    } elseif ($creating && !pll_get_post_language($post->ID)) {
+        pll_set_post_language($post->ID, pll_default_language());
+    }
+
+    if ($request->has_param('translation_of')) {
+        $source = (int) $request['translation_of'];
+        $translations = pll_get_post_translations($source);
+        $translations[pll_default_language()] = $source;
+        $translations[pll_get_post_language($post->ID)] = $post->ID;
+        pll_save_post_translations($translations);
+    }
+}, 10, 3);

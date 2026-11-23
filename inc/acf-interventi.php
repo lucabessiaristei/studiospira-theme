@@ -7,6 +7,7 @@ add_action('acf/init', function() {
 
     acf_add_local_field_group([
         'key'    => 'group_interventi_cover',
+        'show_in_rest' => 1,
         'title'  => 'Foto copertina',
         'fields' => [
 
@@ -31,6 +32,7 @@ add_action('acf/init', function() {
 
     acf_add_local_field_group([
         'key'    => 'group_interventi',
+        'show_in_rest' => 1,
         'title'  => 'Dati intervento',
         'fields' => [
 
@@ -141,6 +143,7 @@ add_action('acf/init', function() {
     // English name, see sp_term_name()
     acf_add_local_field_group([
         'key'    => 'group_destinazione_uso',
+        'show_in_rest' => 1,
         'title'  => 'Traduzione',
         'fields' => [
             [
