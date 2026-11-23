@@ -1,18 +1,20 @@
 <?php
 
 // REST API for content entry. ACF fields come through show_in_rest on their groups;
-// here the gallery meta and Polylang language/translation linking, which free
+// here the gallery and Polylang language/translation linking, which free
 // Polylang doesn't expose over REST. Usage: docs/api-interventi.md
 
 if (!defined('ABSPATH')) exit;
 
-add_action('init', function() {
-    register_post_meta('interventi', 'galleria', [
-        'type'              => 'array',
-        'single'            => true,
-        'show_in_rest'      => ['schema' => ['type' => 'array', 'items' => ['type' => 'integer']]],
-        'sanitize_callback' => fn($ids) => array_values(array_filter(array_map('absint', (array) $ids))),
-        'auth_callback'     => fn($allowed, $key, $post_id) => current_user_can('edit_post', $post_id),
+// a top-level field, not "meta": REST meta needs custom-fields support, which
+// would add a Custom Fields box to the editor
+add_action('rest_api_init', function() {
+    register_rest_field('interventi', 'galleria', [
+        'get_callback'    => fn($post) => sp_intervento_galleria($post['id']),
+        'update_callback' => function($ids, $post) {
+            update_post_meta($post->ID, 'galleria', array_values(array_filter(array_map('absint', (array) $ids))));
+        },
+        'schema'          => ['type' => 'array', 'items' => ['type' => 'integer'], 'description' => 'Attachment IDs, in display order. Set on the Italian intervento.'],
     ]);
 });
 

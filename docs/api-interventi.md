@@ -87,9 +87,7 @@ existing images: `GET /media?search=...` to find them.
     "seo_title": "Palazzo Rossi, restauro a Torino",
     "seo_description": "…"
   },
-  "meta": {
-    "galleria": [124, 125, 126]
-  }
+  "galleria": [124, 125, 126]
 }
 ```
 
@@ -107,7 +105,7 @@ Fields:
 | `articoli` | array of articoli IDs | |
 | `seo_title` | string | ~60 chars, per language |
 | `seo_description` | string | ~155 chars, per language |
-| `meta.galleria` | array of attachment IDs | in display order |
+| `galleria` | array of attachment IDs | in display order |
 
 `content` is HTML (paragraphs, bold, italic, links, lists). Use
 `"status": "draft"` until the content has been reviewed, then
@@ -141,7 +139,7 @@ language (the message gives its ID: update that one instead).
 
 ## 5. Read and update
 
-- `GET /interventi/<id>?context=edit` returns `acf`, `meta.galleria`, `lang`,
+- `GET /interventi/<id>?context=edit` returns `acf`, `galleria`, `lang`,
   `translation_of` and `translations` (`{"it": 456, "en": 457}`).
 - `POST /interventi/<id>` with only the fields to change.
 - To check an existing project before creating a duplicate:
