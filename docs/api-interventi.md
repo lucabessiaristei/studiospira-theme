@@ -6,9 +6,8 @@ person or an AI agent doing content entry.
 
 ## Auth
 
-Use a WordPress Administrator user (creating servizi is reserved to
-administrators; everything else works with "Redattore contenuti") and an
-application password (wp-admin → Users → Profile → Application passwords).
+Use a WordPress user with the "Redattore contenuti" role and an application
+password (wp-admin → Users → Profile → Application passwords).
 Every request uses HTTP Basic auth over HTTPS:
 
 ```
@@ -154,13 +153,14 @@ Servizi are a two-level list: top-level posts are **phases**, their children
 are **services**. Not translated as separate posts: English goes in `_en`
 fields (empty means the Italian text is shown).
 
-`POST /servizi`
+The list is final: servizi can be edited (texts, English, icon, order) but not
+created or deleted. Don't change `parent`.
+
+`POST /servizi/<id>`
 
 ```json
 {
   "title": "Rilievo geometrico",
-  "status": "publish",
-  "parent": 12,
   "menu_order": 3,
   "acf": {
     "titolo_en": "Geometric survey",
@@ -171,8 +171,8 @@ fields (empty means the Italian text is shown).
 }
 ```
 
-- `parent`: the phase ID for a service, `0` (or omitted) for a new phase.
-  Ignore the `tipo` and `fase` fields in `acf`: they only drive the admin form.
+- Send only the fields to change. Ignore `tipo` and `fase` in `acf`: they
+  only drive the admin form.
 - `menu_order`: position within its phase (phases are ordered the same way).
 - `icona`: services only, a Phosphor icon name as on phosphoricons.com
   (e.g. `ruler`, `hammer`, `house-line`). Phases have no icon.
@@ -240,4 +240,14 @@ Books and publications. Not translated as posts: English in `_en` fields.
 
 - Check before creating: search the endpoint first to avoid duplicates.
 - New interventi go in as `draft`; publish only after review.
-- Don't delete posts, terms or media through the API: ask the site owner.
+- Existing interventi, articoli, pubblicazioni, destinazioni d'uso and media
+  are test content and can be replaced or deleted. Servizi stay.
+
+## Deleting
+
+- `DELETE /interventi/<id>` moves to the trash; add `?force=true` to delete
+  for good. Deleting the Italian intervento doesn't delete its English
+  translation: delete both (`translations` gives the IDs).
+- Same for `/articoli/<id>` and `/pubblicazioni/<id>`.
+- Terms and media have no trash: `DELETE /destinazione_uso/<id>?force=true`,
+  `DELETE /media/<id>?force=true`.
