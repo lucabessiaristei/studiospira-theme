@@ -1,13 +1,15 @@
-# Interventi via REST API
+# Content via REST API
 
-How to create and edit interventi (projects) on the Spira site through the
-WordPress REST API. Written for a person or an AI agent doing content entry.
+How to create and edit interventi (projects), photos, servizi, articoli and
+pubblicazioni on the Spira site through the WordPress REST API. Written for a
+person or an AI agent doing content entry.
 
 ## Auth
 
-Use a WordPress user ("Redattore contenuti" role is enough) and an application
-password (wp-admin → Users → Profile → Application passwords). Every request
-uses HTTP Basic auth over HTTPS:
+Use a WordPress Administrator user (creating servizi is reserved to
+administrators; everything else works with "Redattore contenuti") and an
+application password (wp-admin → Users → Profile → Application passwords).
+Every request uses HTTP Basic auth over HTTPS:
 
 ```
 curl -u 'username:xxxx xxxx xxxx xxxx xxxx xxxx' https://SITE/wp-json/wp/v2/interventi
@@ -36,8 +38,21 @@ curl -u ... -X POST https://SITE/wp-json/wp/v2/media \
   --data-binary @facciata.jpg
 ```
 
-The response `id` is the attachment ID used below. Optionally set `alt_text`
-with a follow-up `POST /media/<id>`.
+The response `id` is the attachment ID used below. Then set title and alt
+text (and optionally a caption) on it:
+
+`POST /media/<id>`
+
+```json
+{
+  "title": "Palazzo Rossi, facciata dopo il restauro",
+  "alt_text": "Facciata in mattoni di Palazzo Rossi con le finestre restaurate",
+  "caption": ""
+}
+```
+
+Alt text describes what the image shows, in Italian. The same fields work on
+existing images: `GET /media?search=...` to find them.
 
 ## 2. Look up IDs
 
@@ -133,4 +148,96 @@ language (the message gives its ID: update that one instead).
 - To check an existing project before creating a duplicate:
   `GET /interventi?search=Rossi&status=any&context=edit`.
 
-Don't delete posts or media through the API: ask the site owner.
+## 6. Servizi
+
+Servizi are a two-level list: top-level posts are **phases**, their children
+are **services**. Not translated as separate posts: English goes in `_en`
+fields (empty means the Italian text is shown).
+
+`POST /servizi`
+
+```json
+{
+  "title": "Rilievo geometrico",
+  "status": "publish",
+  "parent": 12,
+  "menu_order": 3,
+  "acf": {
+    "titolo_en": "Geometric survey",
+    "descrizione": "…",
+    "descrizione_en": "…",
+    "icona": "ruler"
+  }
+}
+```
+
+- `parent`: the phase ID for a service, `0` (or omitted) for a new phase.
+  Ignore the `tipo` and `fase` fields in `acf`: they only drive the admin form.
+- `menu_order`: position within its phase (phases are ordered the same way).
+- `icona`: services only, a Phosphor icon name as on phosphoricons.com
+  (e.g. `ruler`, `hammer`, `house-line`). Phases have no icon.
+
+## 7. Articoli
+
+Press articles and links shown on interventi. Only a title and a link, no
+body text. Not translated as posts: English title in `titolo_en`.
+
+`POST /articoli`
+
+```json
+{
+  "title": "Il restauro di Palazzo Rossi",
+  "status": "publish",
+  "acf": {
+    "titolo_en": "The restoration of Palazzo Rossi",
+    "url": "https://www.giornale.it/…",
+    "tipo_url": "esterno"
+  }
+}
+```
+
+- `url` is required.
+- `tipo_url`: `esterno` (web page) or `download` (a file: upload it to
+  `/media` first and use its `source_url`).
+
+Link articles to an intervento with its `acf.articoli`.
+
+## 8. Pubblicazioni
+
+Books and publications. Not translated as posts: English in `_en` fields.
+
+`POST /pubblicazioni`
+
+```json
+{
+  "title": "Restauro e architettura",
+  "status": "publish",
+  "menu_order": 0,
+  "acf": {
+    "titolo_en": "Restoration and architecture",
+    "sottotitolo": "…",
+    "sottotitolo_en": "…",
+    "copertina": 130,
+    "a_cura_di": "Maurizio De Vita",
+    "editore": "Electa",
+    "anno": 2019,
+    "isbn": "978-…",
+    "pagine": 240,
+    "info": "Saggio di …, pp. 45–60",
+    "info_en": "Essay by …, pp. 45–60",
+    "tipo_url": "acquisto",
+    "url": "https://…"
+  }
+}
+```
+
+- `copertina`: attachment ID, portrait (about 5:7).
+- `tipo_url`: `acquisto` (shop page), `download` (file uploaded to `/media`,
+  use its `source_url`) or empty with no `url`.
+- `menu_order`: display order.
+
+## Rules
+
+- Check before creating: search the endpoint first to avoid duplicates.
+- New interventi go in as `draft`; publish only after review.
+- Don't delete posts, terms or media through the API: ask the site owner.

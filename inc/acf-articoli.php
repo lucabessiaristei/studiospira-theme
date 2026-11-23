@@ -7,6 +7,7 @@ add_action('acf/init', function() {
 
     acf_add_local_field_group([
         'key'    => 'group_articoli',
+        'show_in_rest' => 1,
         'title'  => 'Dati articolo',
         'fields' => [
 

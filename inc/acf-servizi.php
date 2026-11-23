@@ -12,6 +12,7 @@ add_action('acf/init', function() {
 
     acf_add_local_field_group([
         'key'    => 'group_servizi',
+        'show_in_rest' => 1,
         'title'  => 'Dati servizio',
         'fields' => [
             // not stored: mirrors post_parent

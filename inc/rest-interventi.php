@@ -1,6 +1,6 @@
 <?php
 
-// REST API for interventi. ACF fields come through show_in_rest on their groups;
+// REST API for content entry. ACF fields come through show_in_rest on their groups;
 // here the gallery meta and Polylang language/translation linking, which free
 // Polylang doesn't expose over REST. Usage: docs/api-interventi.md
 
@@ -88,3 +88,10 @@ add_action('rest_after_insert_interventi', function($post, $request, $creating) 
         pll_save_post_translations($translations);
     }
 }, 10, 3);
+
+// servizi: over REST the phase is the core "parent" field (Fase is only the admin
+// UI for it and is never stored), so it mustn't be required there
+add_filter('acf/load_field/key=field_servizi_fase', function($field) {
+    if (defined('REST_REQUEST') && REST_REQUEST) $field['required'] = 0;
+    return $field;
+});
