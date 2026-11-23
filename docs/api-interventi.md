@@ -11,10 +11,10 @@ password (wp-admin → Users → Profile → Application passwords).
 Every request uses HTTP Basic auth over HTTPS:
 
 ```
-curl -u 'username:xxxx xxxx xxxx xxxx xxxx xxxx' https://SITE/wp-json/wp/v2/interventi
+curl -u 'username:xxxx xxxx xxxx xxxx xxxx xxxx' https://studiospira.lucabessiaristei.it/wp-json/wp/v2/interventi
 ```
 
-Base URL: `https://SITE/wp-json/wp/v2/`
+Base URL: `https://studiospira.lucabessiaristei.it/wp-json/wp/v2/`
 
 ## Model
 
@@ -31,7 +31,7 @@ Create the Italian post first, then the English one with `translation_of`.
 ## 1. Upload images
 
 ```
-curl -u ... -X POST https://SITE/wp-json/wp/v2/media \
+curl -u ... -X POST https://studiospira.lucabessiaristei.it/wp-json/wp/v2/media \
   -H 'Content-Disposition: attachment; filename="facciata.jpg"' \
   -H 'Content-Type: image/jpeg' \
   --data-binary @facciata.jpg
