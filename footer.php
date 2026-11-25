@@ -65,11 +65,14 @@
                     <p class="mb-0">&copy; <?php echo esc_html(date('Y')); ?> Spira</p>
 
                     <nav class="footer-policies d-flex flex-wrap gap-4">
-                        <a href="<?php echo esc_url(home_url('/privacy-policy')); ?>"><?php pll_e('Privacy Policy'); ?></a>
-                        <a href="<?php echo esc_url(home_url('/cookie-policy')); ?>"><?php pll_e('Cookie Policy'); ?></a>
+                        <a href="<?php echo esc_url(sp_page_url('privacy-policy')); ?>"><?php pll_e('Privacy Policy'); ?></a>
+                        <?php // only once the page exists, it 404s otherwise ?>
+                        <?php if (get_page_by_path('cookie-policy')) : ?>
+                            <a href="<?php echo esc_url(sp_page_url('cookie-policy')); ?>"><?php pll_e('Cookie Policy'); ?></a>
+                        <?php endif; ?>
                     </nav>
 
-                    <p class="footer-credits mb-0">Design e Sviluppo <a href="/">Filippo Viciani</a> & <a href="/">Luca Bessi Aristei</a></p>
+                    <p class="footer-credits mb-0"><?php pll_e('Design e Sviluppo'); ?> <a href="/">Filippo Viciani</a> & <a href="/">Luca Bessi Aristei</a></p>
                 </div>
 
             </div>

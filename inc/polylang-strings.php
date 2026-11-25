@@ -22,6 +22,7 @@ add_action('init', function() {
         'Committenza',
         "Destinazione d'uso",
         'Cookie Policy',
+        'Design e Sviluppo',
         'Editore',
         'Fasi',
         'Interventi di %s',
