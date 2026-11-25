@@ -149,7 +149,8 @@
             display: flex;
             overflow-x: auto;
             overscroll-behavior-x: contain;
-            // no snap: the script settles with ease-out
+            // magnetic: one photo per swipe, no long momentum
+            scroll-snap-type: x mandatory;
             scrollbar-width: none;
             cursor: grab;
             user-select: none;
@@ -160,11 +161,15 @@
 
             &.is-dragging {
                 cursor: grabbing;
+                // mouse drag moves freely, endDrag() picks the photo
+                scroll-snap-type: none;
             }
         }
 
         &__slide {
             flex: 0 0 100%;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
             display: flex;
             align-items: center;
             justify-content: center;

@@ -1,4 +1,4 @@
-<div id="sp-lightbox" class="lightbox dark" aria-hidden="true">
+<div id="sp-lightbox" class="lightbox dark" role="dialog" aria-modal="true" aria-label="<?php echo esc_attr(pll__('Galleria')); ?>" aria-hidden="true">
     <div class="lightbox__backdrop" data-lightbox-close></div>
 
     <div class="lightbox__container">
@@ -18,8 +18,8 @@
 
             <div class="lightbox__content">
                 <?php // da md in su: le due immagini si alternano in crossfade ?>
-                <img class="lightbox__img" src="" alt="">
-                <img class="lightbox__img" src="" alt="">
+                <img class="lightbox__img" alt="">
+                <img class="lightbox__img" alt="">
 
                 <?php // sotto md: lo script riempie lo scroller con le slide e i due cloni ?>
                 <div class="lightbox__track"></div>

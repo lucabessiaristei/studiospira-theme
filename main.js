@@ -168,7 +168,7 @@
         var index = counts[group]++;
         a.addEventListener('click', function (e) {
             e.preventDefault();
-            open(group, index);
+            open(group, index, a);
         });
     });
 
@@ -238,43 +238,39 @@
 
     function positionTrack() {
         var offset = items().length > 1 ? 1 : 0;
-
-        stopGlide();
-        track.scrollLeft = (currentIndex + offset) * track.clientWidth;
+        shownPos = currentIndex + offset;
+        track.scrollLeft = shownPos * track.clientWidth;
     }
 
-    // ease-out settle instead of the browser's abrupt snap
-    var animId = null;
-
-    function stopGlide() {
-        if (animId) window.cancelAnimationFrame(animId);
-        animId = null;
+    // track position (clones included) -> photo index
+    function posToIndex(pos) {
+        var n = items().length;
+        if (n < 2) return 0;
+        return (pos - 1 + n) % n;
     }
 
-    function glideTo(left) {
-        var from  = track.scrollLeft;
-        var delta = left - from;
-        var start = null;
+    // counter follows the swipe: switches once the next photo fills 60% of the screen
+    var COUNTER_SWITCH = 0.6;
+    var shownPos = 0;
 
-        stopGlide();
-        if (!delta) return;
+    function updateLiveCounter() {
+        var width = track.clientWidth;
+        if (!width) return;
 
-        animId = window.requestAnimationFrame(function frame(now) {
-            if (start === null) start = now;
+        var x = track.scrollLeft / width;
+        while (x - shownPos >= COUNTER_SWITCH) shownPos++;
+        while (shownPos - x >= COUNTER_SWITCH) shownPos--;
 
-            var t = Math.min(1, (now - start) / 480);
-            track.scrollLeft = from + delta * (1 - Math.pow(1 - t, 3));
-
-            animId = t < 1 ? window.requestAnimationFrame(frame) : null;
-        });
+        currentIndex = posToIndex(shownPos);
+        setCounter();
     }
 
-    // clone jump is instant, settling is animated
+    // CSS snap stops on one photo per swipe; once still, a clone is swapped for its real slide
     function onTrackSettled() {
         var list  = items();
         var width = track.clientWidth;
 
-        if (list.length < 2 || !width || dragging || animId) return;
+        if (list.length < 2 || !width || dragging) return;
 
         var pos = Math.round(track.scrollLeft / width);
 
@@ -284,15 +280,19 @@
         } else if (pos === list.length + 1) {
             pos = 1;
             track.scrollLeft = width;
-        } else if (Math.abs(track.scrollLeft - pos * width) > 2) {
-            glideTo(pos * width);
         }
 
+        shownPos = pos;
         currentIndex = pos - 1;
         setCounter();
     }
 
+    function slideTo(pos) {
+        track.scrollTo({ left: pos * track.clientWidth, behavior: 'smooth' });
+    }
+
     track.addEventListener('scroll', function () {
+        updateLiveCounter();
         window.clearTimeout(scrollTimer);
         scrollTimer = window.setTimeout(onTrackSettled, 140);
     });
@@ -303,9 +303,6 @@
     var dragStartL = 0;
 
     track.addEventListener('pointerdown', function (e) {
-        // a new press stops the settle
-        stopGlide();
-
         if (e.pointerType === 'touch' || !mqMobile.matches) return;
 
         dragging   = true;
@@ -321,12 +318,18 @@
         track.scrollLeft = dragStartL - (e.clientX - dragStartX);
     });
 
+    // a short drag is enough to change photo, like a swipe
     function endDrag() {
         if (!dragging) return;
 
+        var width = track.clientWidth;
+        var from  = Math.round(dragStartL / width);
+        var moved = track.scrollLeft - dragStartL;
+        var dir   = Math.abs(moved) > width * 0.12 ? Math.sign(moved) : 0;
+
         dragging = false;
-        track.classList.remove('is-dragging');
-        onTrackSettled();
+        track.classList.remove('is-dragging'); // snap back on
+        slideTo(from + dir);
     }
 
     track.addEventListener('pointerup', endDrag);
@@ -353,7 +356,7 @@
         var list = items();
 
         if (mqMobile.matches) {
-            glideTo(track.scrollLeft + delta * track.clientWidth);
+            slideTo(Math.round(track.scrollLeft / track.clientWidth) + delta);
             return;
         }
 
@@ -362,20 +365,28 @@
         setCounter();
     }
 
-    function open(group, index) {
+    var closeBtn = root.querySelector('.lightbox__close');
+    var opener = null; // focus goes back here on close
+
+    function open(group, index, trigger) {
         currentGroup = group;
         currentIndex = index;
+        opener = trigger || null;
         render();
 
         root.classList.add('is-open');
         root.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightbox-open');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
 
     function close() {
+        if (!root.classList.contains('is-open')) return;
         root.classList.remove('is-open');
         root.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('lightbox-open');
+        if (opener) opener.focus({ preventScroll: true });
+        opener = null;
     }
 
     root.querySelectorAll('[data-lightbox-close]').forEach(function (el) {
