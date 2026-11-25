@@ -1,0 +1,31 @@
+// Spira (chiaro): warm white menu, brick highlight, salmon notifications
+$highlight-color: #7C1715;
+$text-color: #211F26;
+
+@use "../_admin.scss" with (
+	$scheme-name: "spira-chiaro",
+	$base-color: #F3E7E3,
+	$icon-color: #7C1715,
+	$text-color: $text-color,
+	$highlight-color: $highlight-color,
+	$notification-color: #F9877A,
+	$body-background: #FBF5F3,
+	$link: #7C1715,
+	$link-focus: #A8302C,
+	$form-checked: $highlight-color,
+	$menu-highlight-text: #FFFCFB,
+	$menu-highlight-icon: #FFFCFB,
+	$menu-highlight-background: $highlight-color,
+	$menu-submenu-background: #FFFCFB,
+	$menu-submenu-text: #211F26,
+	$menu-submenu-focus-text: $highlight-color,
+	$menu-bubble-text: #211F26,
+	$menu-collapse-text: #6B5F5C,
+	$menu-collapse-focus-icon: $highlight-color,
+	$dashboard-accent-1: $highlight-color,
+	$dashboard-accent-2: #A8302C,
+	$dashboard-icon-background: $text-color
+);
+
+/* button and focus colors, like core's admin-schemes.css */
+body.admin-color-spira-chiaro{--wp-admin-theme-color:#7C1715;--wp-admin-theme-color--rgb:124,23,21;--wp-admin-theme-color-darker-10:#661311;--wp-admin-theme-color-darker-10--rgb:102,19,17;--wp-admin-theme-color-darker-20:#500f0e;--wp-admin-theme-color-darker-20--rgb:80,15,14;--wp-admin-border-width-focus:1.5px}

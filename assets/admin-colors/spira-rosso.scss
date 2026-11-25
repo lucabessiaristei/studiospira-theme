@@ -1,0 +1,25 @@
+// Spira (rosso): brick menu, charcoal highlight, salmon accents
+$base-color: #7C1715;
+
+@use "../_admin.scss" with (
+	$scheme-name: "spira-rosso",
+	$base-color: $base-color,
+	$text-color: #FFFCFB,
+	$icon-color: #F9877A,
+	$highlight-color: #211F26,
+	$notification-color: #F9877A,
+	$body-background: #FBF5F3,
+	$link: #7C1715,
+	$link-focus: #A8302C,
+	$form-checked: $base-color,
+	$menu-highlight-text: #FFFCFB,
+	$menu-highlight-icon: #F9877A,
+	$menu-submenu-focus-text: #F9877A,
+	$menu-bubble-text: #211F26,
+	$dashboard-accent-1: $base-color,
+	$dashboard-accent-2: #211F26,
+	$dashboard-icon-background: $base-color
+);
+
+/* button and focus colors, like core's admin-schemes.css */
+body.admin-color-spira-rosso{--wp-admin-theme-color:#7C1715;--wp-admin-theme-color--rgb:124,23,21;--wp-admin-theme-color-darker-10:#661311;--wp-admin-theme-color-darker-10--rgb:102,19,17;--wp-admin-theme-color-darker-20:#500f0e;--wp-admin-theme-color-darker-20--rgb:80,15,14;--wp-admin-border-width-focus:1.5px}
