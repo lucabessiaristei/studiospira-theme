@@ -11,7 +11,7 @@ $team         = get_field('team');
 $budget       = get_field('budget');
 $categoria    = get_field('categoria');
 $servizi      = sp_sort_servizi(get_field('servizi')); // services only, in page order
-$articoli     = get_field('articoli');  // relationship, array of IDs
+$articoli     = sp_published_ids(get_field('articoli'));  // relationship, array of IDs
 
 // language-independent data comes from the Italian original, see i18n-fields.php
 $destinazioni = array_map('sp_term_name', sp_intervento_terms('destinazione_uso'));

@@ -4,8 +4,8 @@ $fondazione     = get_field('fondazione');
 $interventi     = get_field('interventi');
 $sede           = get_field('sede');
 $certificazione = get_field('certificazione');
-$articoli       = get_field('articoli');       // relationship, array of IDs
-$pubblicazioni  = get_field('pubblicazioni');   // relationship, array of IDs
+$articoli       = sp_published_ids(get_field('articoli'));       // relationship, array of IDs
+$pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationship, array of IDs
 ?>
 
 <?php if ($banner_photo) : ?>
