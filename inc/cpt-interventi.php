@@ -28,10 +28,13 @@ add_action('init', function() {
             'edit_item'     => 'Modifica destinazione',
         ],
         'hierarchical'      => false,
-        'public'            => true,
+        // internal tags for the filters: editable, no public archive pages
+        'public'            => false,
+        'show_ui'           => true,
         'show_in_rest'      => true,
         'show_admin_column' => true,
-        'rewrite'           => ['slug' => 'destinazione-uso'],
+        'rewrite'           => false,
+        'query_var'         => false,
         'meta_box_cb'       => false, // set via ACF
     ]);
 

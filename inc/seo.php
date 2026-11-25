@@ -20,11 +20,10 @@ add_filter('wp_sitemaps_add_provider', function($provider, $name) {
 }, 10, 2);
 
 // --- Pages outside the site ------------------------------------------------------
-// noindex on articoli, pubblicazioni and destinazione archives; author pages
-// redirect home
+// noindex on articoli and pubblicazioni; author pages redirect home
 
 add_filter('wp_robots', function($robots) {
-    if (is_singular(['articoli', 'pubblicazioni']) || is_tax('destinazione_uso')) {
+    if (is_singular(['articoli', 'pubblicazioni'])) {
         $robots['noindex'] = true;
         $robots['follow']  = true;
     }
