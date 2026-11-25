@@ -41,6 +41,7 @@ add_action('init', function() {
         'Menu',
         'Messaggio',
         'Nessun intervento corrispondente ai filtri',
+        'Mostra altri',
         'Nome',
         'Pagine',
         'Parlaci del tuo edificio',

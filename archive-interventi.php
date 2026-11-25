@@ -26,6 +26,8 @@
                             $posizione_slug = $posizione ? sanitize_title($posizione) : '';
                         ?>
                             <div class="col"
+                                 <?php // beyond the first batch until "Mostra altri"; main.js keeps the batch size in sync ?>
+                                 <?php if ($wp_query->current_post >= 9) echo 'style="display: none;"'; ?>
                                  data-servizi="<?php echo esc_attr(implode(',', $fasi_slugs)); ?>"
                                  data-destinazione-uso="<?php echo esc_attr(implode(',', $destinazione_ids)); ?>"
                                  data-posizione="<?php echo esc_attr($posizione_slug); ?>">
@@ -39,6 +41,10 @@
                     <p class="interventi-grid__empty" role="status" aria-live="polite" aria-hidden="true">
                         <?php pll_e('Nessun intervento corrispondente ai filtri'); ?>
                     </p>
+                </div>
+
+                <div class="interventi-more dark mt-4 mt-md-5 mt-lg-b text-md-center"<?php if ($wp_query->post_count <= 9) echo ' hidden'; ?>>
+                    <button type="button" class="interventi-more__btn sp-btn"><span class="sp-btn__label"><?php pll_e('Mostra altri'); ?></span></button>
                 </div>
 
             </div>

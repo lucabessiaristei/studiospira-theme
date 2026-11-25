@@ -111,3 +111,10 @@ function sp_hide_destinazione_uso_term_fields() {
     </style>
     <?php
 }
+
+// archive: every intervento on one page; filters and "Mostra altri" work client-side over the full set
+add_action('pre_get_posts', function($query) {
+    if (is_admin() || !$query->is_main_query() || !$query->is_post_type_archive('interventi')) return;
+    $query->set('posts_per_page', -1);
+    $query->set('no_found_rows', true);
+});

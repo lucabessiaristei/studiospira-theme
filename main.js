@@ -651,9 +651,13 @@
 
     var gridWrap = document.querySelector('.interventi-grid-wrap');
     var emptyState = document.querySelector('.interventi-grid__empty');
+    var moreWrap = document.querySelector('.interventi-more');
+    var moreBtn = moreWrap ? moreWrap.querySelector('.interventi-more__btn') : null;
 
     var FADE_MS = 250;
     var EMPTY_HEIGHT = 64;
+    var PAGE_SIZE = 9; // 3 rows on desktop; same cut-off as archive-interventi.php
+    var limit = PAGE_SIZE;
     var filterTimer = null;
 
     var DATASET_KEYS = {
@@ -681,7 +685,11 @@
     function applyFilters() {
         var firstRects = new Map();
         var startHeight = gridWrap ? gridWrap.offsetHeight : 0;
-        var hasMatchingCols = cols.some(matches);
+        var matching = cols.filter(matches);
+        var hasMatchingCols = matching.length > 0;
+        var visible = matching.slice(0, limit);
+
+        if (moreWrap) moreWrap.hidden = matching.length <= limit;
 
         if (filterTimer) window.clearTimeout(filterTimer);
         if (hasMatchingCols) setEmptyState(false);
@@ -695,7 +703,7 @@
         var toShow = [];
 
         cols.forEach(function (col) {
-            var shouldShow = matches(col);
+            var shouldShow = visible.indexOf(col) !== -1;
             var isVisible = col.style.display !== 'none' && !col.classList.contains('is-fading');
 
             if (shouldShow && !isVisible) toShow.push(col);
@@ -784,8 +792,16 @@
     document.addEventListener('interventi-filter:change', function (e) {
         if (!(e.detail.filter in activeFilters)) return;
         activeFilters[e.detail.filter] = e.detail.value;
+        limit = PAGE_SIZE; // a new filter starts again from the first batch
         applyFilters();
     });
+
+    if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+            limit += PAGE_SIZE;
+            applyFilters();
+        });
+    }
 })();
 
 // ?servizio=<phase-slug>: preselects the filter and stays in sync with it
