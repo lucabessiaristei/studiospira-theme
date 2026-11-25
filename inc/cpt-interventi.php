@@ -32,7 +32,7 @@ add_action('init', function() {
         'public'            => false,
         'show_ui'           => true,
         'show_in_rest'      => true,
-        'show_admin_column' => true,
+        'show_admin_column' => false, // own column below, reading from the Italian original
         'rewrite'           => false,
         'query_var'         => false,
         'meta_box_cb'       => false, // set via ACF
@@ -94,6 +94,25 @@ add_filter('pll_copy_post_metas', function($metas, $sync) {
         'galleria',
     ];
     return array_merge($metas, $interventi_metas);
+}, 10, 2);
+
+// list column: terms live on the Italian intervento, so translations show the
+// original's (core's taxonomy column would read the translation's own, empty)
+add_filter('manage_interventi_posts_columns', function($columns) {
+    $column = ['destinazione_uso' => 'Destinazioni d\'uso'];
+    $pos = array_search('date', array_keys($columns), true);
+    if ($pos === false) return $columns + $column;
+    return array_slice($columns, 0, $pos, true) + $column + array_slice($columns, $pos, null, true);
+});
+
+add_action('manage_interventi_posts_custom_column', function($column, $post_id) {
+    if ($column !== 'destinazione_uso') return;
+    $terms = sp_intervento_terms('destinazione_uso', $post_id);
+    if (!$terms) {
+        echo '<span aria-hidden="true">—</span>';
+        return;
+    }
+    echo esc_html(implode(', ', wp_list_pluck($terms, 'name')));
 }, 10, 2);
 
 // internal tags: no slug/description
