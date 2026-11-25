@@ -58,7 +58,7 @@ function sp_contact_form_email_wrap($title, $body_html)
         <meta name="supported-color-schemes" content="light">
         <title><?php echo esc_html($title); ?></title>
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap');
+            @import url('<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/fonts/familjen-grotesk.css'); ?>');
 
             body,
             table,

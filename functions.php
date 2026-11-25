@@ -87,17 +87,11 @@ function sp_logo($variant = 'black') {
 
 
 add_action('wp_enqueue_scripts', function() {
-    wp_enqueue_style(
-        'google-fonts',
-        'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap',
-        [],
-        null
-    );
-
+    // fonts are self-hosted, see src/_typography.scss
     wp_enqueue_style(
         'theme-main',
         get_stylesheet_directory_uri() . '/dist/main.css',
-        ['google-fonts'],
+        [],
         filemtime(get_stylesheet_directory() . '/dist/main.css')
     );
 
