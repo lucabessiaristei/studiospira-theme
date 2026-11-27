@@ -16,7 +16,7 @@ const SP_PROVINCE_ITALIANE = [
     'Pesaro e Urbino', 'Pescara', 'Piacenza', 'Pisa', 'Pistoia', 'Pordenone',
     'Potenza', 'Prato', 'Ragusa', 'Ravenna', 'Reggio Calabria', 'Reggio Emilia',
     'Rieti', 'Rimini', 'Roma', 'Rovigo', 'Salerno', 'Sassari', 'Savona', 'Siena',
-    'Siracusa', 'Sondrio', 'Sulcis Iglesiente', 'Taranto', 'Teramo', 'Terni',
+    'Siracusa', 'Sondrio', 'Sud Sardegna', 'Sulcis Iglesiente', 'Taranto', 'Teramo', 'Terni',
     'Torino', 'Trapani', 'Trento', 'Treviso', 'Trieste', 'Udine', 'Varese',
     'Venezia', 'Verbano-Cusio-Ossola', 'Vercelli', 'Verona', 'Vibo Valentia',
     'Vicenza', 'Viterbo',
