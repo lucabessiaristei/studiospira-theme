@@ -35,3 +35,27 @@ add_action('updated_option', function($option) {
 add_action('added_option', function($option) {
     if (strpos($option, 'sp_') === 0) sp_purge_cache();
 });
+
+// Theme files changed (deploy, migration): clear the cache once. Cached pages
+// otherwise keep pointing to the old main.js / style.css versions. Runs on any
+// request that reaches WordPress (admin, its heartbeat, REST, uncached pages).
+add_action('init', function() {
+    $dir   = get_stylesheet_directory();
+    $files = array_merge(
+        glob($dir . '/*.php') ?: [],
+        glob($dir . '/inc/*.php') ?: [],
+        glob($dir . '/template-parts/*.php') ?: [],
+        glob($dir . '/template-parts/*/*.php') ?: [],
+        glob($dir . '/dist/*.css') ?: [],
+        [$dir . '/main.js']
+    );
+
+    $fingerprint = 0;
+    foreach ($files as $file) {
+        $fingerprint = max($fingerprint, (int) @filemtime($file));
+    }
+
+    if ((int) get_option('sp_theme_fingerprint') === $fingerprint) return;
+    update_option('sp_theme_fingerprint', $fingerprint, true);
+    sp_purge_cache();
+});
