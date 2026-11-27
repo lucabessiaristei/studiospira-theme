@@ -1,7 +1,7 @@
 .banner_photo {
     display: block;
     width: 100%;
-    height: auto; // the img's height attribute would otherwise beat aspect-ratio
+    height: auto; // lets aspect-ratio win over the height attribute
     aspect-ratio: 16 / 8;
     object-fit: cover;
     object-position: top;
@@ -11,6 +11,7 @@
     }
 }
 
+// Image with a frame that thickens on hover
 .hover-border-img {
     position: relative;
     display: block;

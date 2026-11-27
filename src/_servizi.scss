@@ -1,16 +1,15 @@
-// phase number badge size — the description indent is derived from it
+// Phase number badge; the description indent is derived from it
 $servizi-num-size: 2.2rem;
 
 .servizi {
 
-    // visual index: phase links stacked and centered, joined by vertical lines
+    // Index: phase links stacked and centred, joined by vertical lines
     &__indice {
         &-line {
-            // 1px vertical rule — no bootstrap equivalent; height from h-a
-            width: 1px;
+            width: 1px; // height from the h-a utility
             background: $color-text;
 
-            // draw-in, driven by main.js (is-growing added there, never in markup)
+            // Drawn in on scroll; .is-growing is added by main.js
             &.is-growing {
                 transform: scaleY(0);
                 transform-origin: top;
@@ -22,7 +21,7 @@ $servizi-num-size: 2.2rem;
             }
         }
 
-        // only the title gets the hover underline
+        // Only the title is underlined on hover
         &-link {
             color: inherit;
             text-decoration: none;
@@ -47,10 +46,10 @@ $servizi-num-size: 2.2rem;
     }
 
     &__fase {
-        // index anchors land below the fixed header
+        // Index anchors land below the fixed header
         scroll-margin-top: calc(#{$header-height} + 2rem);
 
-        // badge box: one title line tall on desktop, badge at its bottom
+        // Desktop: one title line tall, badge at the bottom
         &-num-line {
             flex: none;
             display: flex;
@@ -63,7 +62,6 @@ $servizi-num-size: 2.2rem;
             }
         }
 
-        // square number badge — fixed size, no utility matches
         &-num {
             flex: none;
             display: inline-flex;
@@ -73,33 +71,31 @@ $servizi-num-size: 2.2rem;
             height: $servizi-num-size;
             line-height: 1;
 
-            // trimmed to the digit's cap height so flex centering is exact
+            // Trimmed to the cap height so the digit centres exactly
             &-inner {
                 text-box: trim-both cap alphabetic;
             }
         }
 
-        // desktop: indent past the badge
         &-desc {
             max-width: 32rem;
 
-            @media (min-width: 992px) {
+            @media (min-width: 992px) { // aligned past the badge
                 padding-left: $servizi-num-size + 1rem;
             }
         }
     }
 
-    // tablet up: short rows centered (.intervento-cards--centered)
+    // Example interventi: centred grid from tablet up (.intervento-cards--centered),
+    // horizontal carousel on phones (drag in main.js)
     &__esempi {
-        // phones: horizontal carousel, cards ~80% wide (drag in main.js)
         @media (max-width: 767.98px) {
             grid-template-columns: none;
             grid-auto-flow: column;
             grid-auto-columns: 80%;
             justify-content: start;
             overflow-x: auto;
-            // never scroll y (the card fade-in overflows briefly)
-            overflow-y: hidden;
+            overflow-y: hidden; // the card reveal overflows briefly
             overscroll-behavior-x: contain;
             scrollbar-width: none;
             cursor: grab;
@@ -116,26 +112,26 @@ $servizi-num-size: 2.2rem;
     &__servizio {
         &:first-child {
             @media (min-width: 992px) {
-                padding-top: 0 !important; // first title lines up with the phase title
+                padding-top: 0 !important; // aligned with the phase title
             }
         }
 
         &:last-child {
             border-bottom: 0 !important;
 
-            // no bottom padding: the sticky intro stops level with the last service
+            // The sticky intro stops level with the last service
             @media (min-width: 992px) {
                 padding-bottom: 0 !important;
             }
         }
 
-        // Phosphor Light icons at their native 48px, in the brand red
+        // Phosphor Light icon, native 48px
         &-icona {
             flex: none;
             width: 3rem;
             color: $color-bg;
 
-            // desktop: centered on the service's title + description
+            // Desktop: centred on title and description
             @media (min-width: 992px) {
                 align-self: center;
             }
@@ -153,7 +149,7 @@ $servizi-num-size: 2.2rem;
     }
 }
 
-// smooth scroll for index links (this page only)
+// Smooth scrolling for the index links, this page only
 @media (prefers-reduced-motion: no-preference) {
     html:has(.servizi__indice) {
         scroll-behavior: smooth;

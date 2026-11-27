@@ -1,0 +1,260 @@
+// Interventi archive: filters and grid (template-parts/interventi-filters.php, main.js)
+
+// Open state of a filter dropdown, shared by every trigger
+@mixin interventi-filter-open($state) {
+    &#{$state} .interventi-filter__menu {
+        max-height: var(--menu-open-height);
+        overflow-y: auto;
+    }
+
+    &#{$state} .interventi-filter__toggle::after {
+        transform: rotate(180deg);
+    }
+}
+
+.interventi-filter {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    // Dropdown; the divider line above acts as its top border
+    &__menu {
+        --menu-open-height: 60vh;
+
+        z-index: 10;
+        max-height: 0;
+        overflow: hidden;
+        background-color: $color-weiss;
+        border: 1px solid $color-accent;
+        border-top: 0px;
+        transition: max-height 0.3s ease;
+    }
+
+    // Mobile: each filter draws its own top line where the menu starts
+    &__rule {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        border-bottom: 1px solid $color-accent;
+        pointer-events: none;
+    }
+
+    // Layout by breakpoint
+    @media (min-width: 992px) {
+        // A single full-width line is used instead
+        &__rule {
+            display: none;
+        }
+
+        &__menu {
+            --menu-open-height: 20rem;
+
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: max-content;
+            min-width: 150px;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        width: 100%;
+        padding-bottom: 1rem;
+
+        // Each row stays above the ones below it
+        @for $i from 1 through 4 {
+            &:nth-child(#{$i}) {
+                z-index: (5 - $i) * 10;
+            }
+        }
+
+        &__menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+        }
+    }
+
+    // Open triggers, by input type: keyboard focus, mouse hover, tap (.is-open, main.js)
+    @include interventi-filter-open(':focus-within');
+
+    @media (hover: hover) {
+        @include interventi-filter-open(':hover');
+    }
+
+    @include interventi-filter-open('.is-open');
+
+    &__option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.6rem 1rem 0.75rem;
+        background: none;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        color: $color-text;
+
+        &:active {
+            background-color: rgba($color-accent, 0.12);
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: rgba($color-accent, 0.12);
+            }
+        }
+    }
+
+    &__tick {
+        display: none;
+        flex: none;
+        width: 16px;
+        height: 16px;
+        background-color: $color-accent;
+        mask: url('../assets/icons/check.svg') no-repeat center / contain;
+        -webkit-mask: url('../assets/icons/check.svg') no-repeat center / contain;
+    }
+
+    &__option.is-selected &__tick {
+        display: block;
+    }
+
+    &__toggle-clear {
+        display: none;
+        position: absolute;
+        top: 50%;
+        right: -1.1rem;
+        transform: translateY(-50%);
+        font-size: 20px;
+        line-height: 1;
+        color: $color-accent;
+    }
+
+    &.has-selection &__toggle-clear {
+        display: block;
+    }
+}
+
+// Heading, filters and reset in one flex container. Gaps are set here because
+// the gap-* utilities are !important and would block row-gap: 0.
+.interventi-filters {
+    column-gap: 1.5rem;
+    row-gap: 1.2rem;
+
+    &__heading {
+        order: 1;
+    }
+
+    &__reset-wrap {
+        order: 2;
+    }
+
+    &__list {
+        order: 3;
+    }
+
+    // Mobile: heading and reset on one row, filters below
+    @media (max-width: 991.98px) {
+        &__heading {
+            align-self: center;
+            flex: 1 1 auto;
+        }
+
+        &__list {
+            flex: 0 0 100%;
+        }
+    }
+
+    // Desktop: heading on its own row, then filters and reset
+    @media (min-width: 992px) {
+        row-gap: 0;
+
+        &__heading {
+            flex: 0 0 100%;
+        }
+
+        &__list {
+            order: 2;
+            flex: 1 1 auto;
+        }
+
+        &__reset-wrap {
+            order: 3;
+        }
+    }
+}
+
+// Shared line: desktop only, on mobile each filter has its own
+.interventi-filters__rule {
+    @media (max-width: 991.98px) {
+        display: none;
+    }
+}
+
+// Space is always reserved, so showing the reset button doesn't shift the layout
+.interventi-filters__reset-wrap {
+    display: flex;
+    align-items: center;
+}
+
+// Filtering transitions
+.interventi-archive .row>.col {
+    transition: opacity 0.25s ease, transform 0.3s ease;
+
+    &.is-fading {
+        opacity: 0;
+    }
+}
+
+.interventi-grid-wrap {
+    position: relative;
+    overflow: hidden;
+    transition: height 0.45s ease;
+
+    &.is-empty {
+        overflow: visible;
+    }
+}
+
+.interventi-grid__empty {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4rem;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    color: $color-textlight;
+    font-family: $secondary-font;
+    font-size: 16px;
+    opacity: 0;
+    transform: translateY(0.35rem);
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.35s ease,
+        visibility 0s linear 0.35s;
+
+    &.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        transition-delay: 0.12s, 0.12s, 0s;
+    }
+}
+
+.interventi-filters__reset {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+
+    &.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+}

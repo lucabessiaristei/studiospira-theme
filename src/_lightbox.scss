@@ -1,7 +1,6 @@
 .lightbox {
     --lb-offset: 4rem;
-    // stacco tra frecce e slide: stesso passo del .gap-5 di bootstrap
-    --lb-gap: 3rem;
+    --lb-gap: 3rem; // between arrows and photo, same as .gap-5
 
     @media (min-width: 768px)  { --lb-offset: 5rem; }
     @media (min-width: 992px)  { --lb-offset: 6rem; }
@@ -55,7 +54,7 @@
         margin: 0;
     }
 
-    // [prev | photo | next] row: buttons never overlap the photo
+    // [prev | photo | next]: the arrows never overlap the photo
     &__body {
         position: relative;
         flex: 1 1 auto;
@@ -68,8 +67,7 @@
     &__content {
         position: relative;
         flex: 1 1 auto;
-        // without min-width the buttons shrink instead of the photo
-        min-width: 0;
+        min-width: 0; // the photo shrinks, not the arrows
     }
 
     &__nav {
@@ -84,8 +82,7 @@
         background: transparent;
         cursor: pointer;
 
-        // display:flex overrides [hidden]
-        &[hidden] {
+        &[hidden] { // display: flex would override [hidden]
             display: none;
         }
     }
@@ -99,7 +96,7 @@
         &--prev { transform: scaleX(-1); }
     }
 
-    // crossfade: le due immagini si alternano sovrapposte
+    // Desktop: two stacked images crossfade
     &__img {
         position: absolute;
         inset: 0;
@@ -119,22 +116,19 @@
         display: none;
     }
 
-    // sotto md: niente frecce e niente crossfade, si trascina lo scroller
+    // Below md: no arrows or crossfade, a swipeable scroller instead
     @media (max-width: 767.98px) {
         &__container {
             gap: 3rem;
-            // slides go edge to edge
-            padding-inline: 0;
+            padding-inline: 0; // slides run edge to edge
             padding-bottom: 3rem;
         }
 
         &__header {
-            // l'header rientra dal bordo, la foto no
             padding-inline: 1.5rem;
         }
 
-        // absolute right: 0 ignores padding, repeat it
-        &__close {
+        &__close { // absolute positioning ignores the header padding
             right: 1.5rem;
         }
 
@@ -149,8 +143,7 @@
             display: flex;
             overflow-x: auto;
             overscroll-behavior-x: contain;
-            // magnetic: one photo per swipe, no long momentum
-            scroll-snap-type: x mandatory;
+            scroll-snap-type: x mandatory; // one photo per swipe
             scrollbar-width: none;
             cursor: grab;
             user-select: none;
@@ -161,8 +154,7 @@
 
             &.is-dragging {
                 cursor: grabbing;
-                // mouse drag moves freely, endDrag() picks the photo
-                scroll-snap-type: none;
+                scroll-snap-type: none; // mouse drag; endDrag() in main.js snaps
             }
         }
 

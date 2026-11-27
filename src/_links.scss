@@ -1,0 +1,26 @@
+// Text links. Exclusions are wrapped in :where() to keep specificity low;
+// button-styled links (.sp-btn, footer and header menus) are styled in _buttons.scss.
+a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a)):not(:has(img)) {
+    position: relative;
+    color: inherit;
+    font-style: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.4ch;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.3s ease;
+
+    @media (hover: hover) {
+        &:hover {
+            text-decoration-color: transparent;
+        }
+    }
+}
+
+// Image links: no underline
+a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a)):has(img) {
+    position: relative;
+    color: inherit;
+    text-decoration: unset;
+    font-style: inherit;
+}

@@ -1,17 +1,14 @@
-// primary font
+// Font families and weights
 $primary-font:          'Familjen Grotesk', sans-serif;
 $primary-font-regular:   400;
 $primary-font-medium:    500;
 $primary-font-semibold:  600;
 $primary-font-bold:      700;
 
-// secondary font
 $secondary-font:         'RX100', sans-serif;
 $secondary-font-regular:  400;
 
-// @font-face declared explicitly
-// Familjen Grotesk: self-hosted variable woff2 (same files Google Fonts serves), no visitor IP sent to Google
-// latin-ext italic
+// Familjen Grotesk, self-hosted variable font (no requests to Google Fonts)
 @font-face {
     font-family: 'Familjen Grotesk';
     src: url('../assets/fonts/FamiljenGrotesk-latin-ext-italic.woff2') format('woff2');
@@ -20,7 +17,6 @@ $secondary-font-regular:  400;
     font-display: swap;
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-// latin italic
 @font-face {
     font-family: 'Familjen Grotesk';
     src: url('../assets/fonts/FamiljenGrotesk-latin-italic.woff2') format('woff2');
@@ -29,7 +25,6 @@ $secondary-font-regular:  400;
     font-display: swap;
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-// latin-ext
 @font-face {
     font-family: 'Familjen Grotesk';
     src: url('../assets/fonts/FamiljenGrotesk-latin-ext.woff2') format('woff2');
@@ -38,7 +33,6 @@ $secondary-font-regular:  400;
     font-display: swap;
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-// latin
 @font-face {
     font-family: 'Familjen Grotesk';
     src: url('../assets/fonts/FamiljenGrotesk-latin.woff2') format('woff2');
@@ -56,7 +50,8 @@ $secondary-font-regular:  400;
     font-style: normal;
     font-display: swap;
 }
-// utility classes
+
+// Font utilities
 .primary-font {
     font-family: $primary-font;
     font-weight: $primary-font-regular;
@@ -106,8 +101,7 @@ $secondary-font-regular:  400;
     font-weight: $secondary-font-regular;
 }
 
-// token: (size, line-height, family, weight)
-// line 'normal' = font intrinsic. display-1 = 73/80 = 0.9125
+// Type scale: (size, line height, family, weight)
 $type-scale: (
   'display-1':   (80px, 0.9125, $primary-font,   $primary-font-regular),
   'h1':          (40px, normal,  $primary-font,   $primary-font-regular),
@@ -128,5 +122,5 @@ $type-scale: (
   font-family: nth($t, 3);
   font-weight: nth($t, 4);
   font-size:   nth($t, 1);
-    line-height: nth($t, 2);
+  line-height: nth($t, 2);
 }

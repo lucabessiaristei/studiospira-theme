@@ -1,10 +1,10 @@
-// icon sizes
+// Spiral icon sizes
 $icon-w: 14px;
 $icon-h: 16px;
 $icon-w-nav: 12px;
 $icon-h-nav: 14px;
 
-// mixins
+// Spiral icon, placed before the label and rotated on hover
 @mixin sp-icon($w, $h, $color: $color-bg, $origin: '40.6% 54.1%') {
     content: '';
     display: inline-block;
@@ -15,11 +15,11 @@ $icon-h-nav: 14px;
     mask: url('../assets/icons/spiral.svg') no-repeat center / contain;
     -webkit-mask: url('../assets/icons/spiral.svg') no-repeat center / contain;
     transform-origin: unquote($origin);
-    // stay composited, or the icon snaps 1px while rotating
-    will-change: transform;
+    will-change: transform; // avoids a 1px jump while rotating
     transition: transform 0.4s ease, background-color 0.35s ease;
 }
 
+// Underline that grows from the left on hover
 @mixin sp-underline($bottom, $left, $right) {
     content: '';
     position: absolute;
@@ -45,10 +45,10 @@ $icon-h-nav: 14px;
     text-decoration: none;
     cursor: pointer;
     color: inherit;
-    // a button label never breaks onto two lines
     white-space: nowrap;
 }
 
+// Hover, tap and current-page states
 @mixin sp-hover {
     &:active::before,
     &[aria-current="true"]::before { transform: scaleX(1); }
@@ -60,6 +60,7 @@ $icon-h-nav: 14px;
     }
 }
 
+// Text-only variant: spiral and underline, no background
 @mixin sp-ghost {
     background: transparent;
     padding: 0;
@@ -70,32 +71,7 @@ $icon-h-nav: 14px;
     &::after  { @include sp-icon($icon-w, $icon-h); }
 }
 
-// links — exclusions wrapped in :where() to keep them specificity-zero
-a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a)):not(:has(img)) {
-    position: relative;
-    color: inherit;
-    font-style: inherit;
-    text-decoration-line: underline;
-    text-decoration-color: currentColor;
-    text-underline-offset: 0.4ch;
-    text-decoration-thickness: 1px;
-    transition: text-decoration-color 0.3s ease;
-
-    @media (hover: hover) {
-        &:hover {
-            text-decoration-color: transparent;
-        }
-    }
-}
-
-a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a)):has(img) {
-    position: relative;
-    color: inherit;
-    text-decoration: unset;
-    font-style: inherit;
-}
-
-// buttons
+// Buttons
 .sp-btn {
     @include sp-base;
     position: relative;
@@ -141,7 +117,7 @@ a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a
     @include sp-hover;
 }
 
-// compact variant: smaller text and spiral
+// Compact variant
 .sp-btn.sp-small {
     font-size: 16px;
 
@@ -149,13 +125,14 @@ a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a
 
     &::after { width: $icon-w-nav; height: $icon-h-nav; }
 
-    // position only: re-including sp-underline would hide the underline
+    // Position only: including sp-underline again would reset the hover state
     &::before {
         bottom: -0.15rem;
         left: calc(#{$icon-w-nav} + 0.35rem);
     }
 }
 
+// Footer menu links
 .footer-menu a {
     @include sp-base;
     @include sp-ghost;
@@ -165,7 +142,7 @@ a:not(:where(.sp-btn)):not(:where(.footer-menu a)):not(:where(header nav .menu a
     @include sp-hover;
 }
 
-// header nav — scoped to .menu a so it skips the mobile meta box links
+// Header menu links (desktop); colour states and the mobile layout are in _header.scss
 header nav .menu a {
     @include sp-base;
     color: $color-text;
@@ -179,36 +156,9 @@ header nav .menu a {
     @include sp-hover;
 }
 
-.home header nav .menu a {
-    color: $color-weiss;
-    transition: color 0.35s ease;
-}
-
-// the header is only dark on the home hero; elsewhere the spiral stays bg
-.home header:not(.is-scrolled) nav .menu a::after {
-    background-color: $color-accent;
-}
-
-// mobile menu: items read as h3-medium, not desktop's spiral buttons
-@media (max-width: 991.98px) {
-    header nav .menu a {
-        @include type('h3');
-        font-weight: $primary-font-medium;
-        text-transform: none;
-        color: $color-weiss;
-        gap: 0;
-
-        &::before,
-        &::after {
-            content: none;
-        }
-    }
-}
-
 .sp-btn.no-underline::before,
 .sp-btn.no-underline .sp-btn__label::before,
 .footer-menu a.no-underline::before,
 header nav a.no-underline::before {
     content: none !important;
 }
-

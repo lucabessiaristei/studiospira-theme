@@ -1,6 +1,6 @@
 $header-height: 64px;
 
-// shared by every header cross-fade (panel, logo, toggle) so they stay in sync
+// Shared by all header fades (panel, logo, toggle) so they stay in sync
 $header-fade: 0.35s;
 $header-ease: ease;
 
@@ -13,23 +13,24 @@ $header-ease: ease;
         position: relative;
     }
 
-    .site-logo{ 
+    .site-logo {
         height: 100%;
-        
-        img {
-        height: 100%;
-        width: auto;
-    }}
 
-    // keep the logo and toggle above the panel, which covers the header row
+        img {
+            height: 100%;
+            width: auto;
+        }
+    }
+
+    // Logo and toggle stay above the open mobile panel
     .site-branding,
     .menu-toggle {
         position: relative;
         z-index: 1;
     }
 
+    // Mobile: full-screen panel
     .main-navigation {
-        // covers the viewport: the panel is the open-state background
         position: fixed;
         inset: 0;
         height: 100dvh;
@@ -39,11 +40,10 @@ $header-ease: ease;
         opacity: 0;
         pointer-events: none;
         visibility: hidden;
-        will-change: opacity; // promote up front; avoids a first-frame flash
+        will-change: opacity; // avoids a flash on the first open
         transition: opacity $header-fade $header-ease,
             visibility 0s linear $header-fade;
 
-        // carries `container px-4` so the content lines up with the header row
         &__inner {
             display: flex;
             flex-direction: column;
@@ -75,7 +75,7 @@ $header-ease: ease;
         transition: color $header-fade $header-ease;
         cursor: pointer;
 
-        // 3 bars: 3x1px + 2x6px gap = 15px tall by 20px wide
+        // Three 1px bars, 20 × 15px
         &__icon {
             display: flex;
             flex-direction: column;
@@ -99,7 +99,7 @@ $header-ease: ease;
             transition-delay: 0s;
         }
 
-        // outer bars cross, the middle one fades
+        // Bars turn into an X
         .menu-toggle__icon span:first-child {
             transform: translateY(7px) rotate(45deg);
         }
@@ -113,6 +113,7 @@ $header-ease: ease;
         }
     }
 
+    // Desktop: inline menu, no panel
     @media (min-width: 992px) {
         .main-navigation {
             position: static;
@@ -137,7 +138,6 @@ $header-ease: ease;
             }
         }
 
-        // drops the mobile wrapper, and its .container sizing, from the layout
         .main-navigation__inner {
             display: contents;
         }
@@ -152,26 +152,50 @@ $header-ease: ease;
     }
 }
 
-// no transitions while resizing (except when open: the mobile URL bar fires resize)
+// No transitions while resizing, except when open (the mobile URL bar triggers resize)
 body.is-resizing .site-header:not(.menu-is-open),
 body.is-resizing .site-header:not(.menu-is-open) * {
     transition: none !important;
     animation: none !important;
 }
 
-// first paint: no fade (see main.js)
+// No fade on first paint (main.js)
 .site-header.is-init,
 .site-header.is-init * {
     transition: none !important;
 }
 
-// mobile menu items: cropped slide-up reveal
+// Menu links on the home hero: white, accent spiral until scrolled
+.home header nav .menu a {
+    color: $color-weiss;
+    transition: color 0.35s ease;
+}
+
+.home header:not(.is-scrolled) nav .menu a::after {
+    background-color: $color-accent;
+}
+
+// Mobile menu links: large text, no spiral or underline
 @media (max-width: 991.98px) {
+    header nav .menu a {
+        @include type('h3');
+        font-weight: $primary-font-medium;
+        text-transform: none;
+        color: $color-weiss;
+        gap: 0;
+
+        &::before,
+        &::after {
+            content: none;
+        }
+    }
+
     .main-navigation .menu li {
         overflow: hidden;
     }
 }
 
+// Mobile menu links slide up one after the other
 @media (max-width: 991.98px) and (prefers-reduced-motion: no-preference) {
     #masthead.menu-is-open .main-navigation .menu li a {
         transform: translateY(100%);
@@ -188,7 +212,7 @@ body.is-resizing .site-header:not(.menu-is-open) * {
     to { transform: translateY(0); }
 }
 
-// home: header overlays the hero, turns white once scrolled past (main.js)
+// Home: the header overlays the hero and turns white once scrolled (main.js)
 .home {
     .site-content {
         padding-top: 0;
@@ -236,7 +260,7 @@ body.is-resizing .site-header:not(.menu-is-open) * {
         .site-logo-white { opacity: 0; }
         .site-logo-black { opacity: 1; }
 
-        // desktop only: on mobile the open panel sets its own colours
+        // Desktop only: the mobile panel sets its own colours
         @media (min-width: 992px) {
             .main-navigation a { color: $color-text; }
         }
@@ -255,19 +279,17 @@ body.is-resizing .site-header:not(.menu-is-open) * {
     }
 }
 
-// no background here: the panel provides it
+// Open mobile panel: white toggle and logo
 #masthead.menu-is-open {
     .menu-toggle {
         color: $color-weiss;
     }
 
-    // recolors the black logo used on inner pages
     .site-logo-black img {
         filter: brightness(0) invert(1);
     }
 }
 
-// fade at the panel's rate to avoid a flash
 .site-logo-black img {
     transition: filter $header-fade $header-ease;
 }

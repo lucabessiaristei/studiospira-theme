@@ -1,4 +1,4 @@
-// honeypot field: off-screen rather than display:none, which some bots skip
+// Honeypot: moved off-screen rather than hidden, some bots skip hidden fields
 .contatti__hp {
     position: absolute;
     left: -10000px;
@@ -36,7 +36,7 @@
         }
     }
 
-    // same height as .sp-btn (62.2px), border included
+    // Same height as .sp-btn, border included
     input[type="text"],
     input[type="email"],
     input[type="tel"],
@@ -52,7 +52,7 @@
         line-height: 1.35;
         color: $color-text;
 
-        // colour only: a thicker border would shift the layout
+        // Colour change only: a thicker border would shift the layout
         &:focus {
             outline: none;
             border-color: $color-accent;

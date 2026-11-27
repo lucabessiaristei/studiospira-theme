@@ -1,20 +1,18 @@
-// palette
-$color-weiss: #FFFCFB; // background and dark-bg buttons
-$color-bg: #7C1715; // banners, light-bg buttons, big text on light-bg
-$color-accent: #F9877A; // links, accent text, icons
-$color-text: #000000; // text
-$color-weiss-75: #FFFCFB75; // 75% text, dark banner subtitles
-$color-textlight: #211F26; // text2
+// Palette
+$color-weiss: #FFFCFB;     // page background, text on dark backgrounds
+$color-bg: #7C1715;        // banners, buttons, large text
+$color-accent: #F9877A;    // links, accents, icons, dividers
+$color-text: #000000;
+$color-weiss-75: #FFFCFB75;
+$color-textlight: #211F26;
 
-// typography: font vars, type scale, type() mixin
 @import "typography";
 
-// border utility colour = divider colour
 :root {
     --bs-border-color: #{$color-accent};
 }
 
-// reset
+// Reset
 *,
 *::before,
 *::after {
@@ -23,7 +21,7 @@ $color-textlight: #211F26; // text2
     padding: 0;
 }
 
-// base
+// Base
 html {
     overscroll-behavior: none;
 }
@@ -71,8 +69,7 @@ h5 {
     }
 }
 
-// type utility classes (apply to any element)
-// size + line-height only — font-family/weight are set separately (see .primary-font*/.secondary-font)
+// Type utilities: size and line height only; family and weight come from .primary-font* / .secondary-font
 @each $name, $t in $type-scale {
     .fs-#{$name} {
         font-size: nth($t, 1);
@@ -80,7 +77,7 @@ h5 {
     }
 }
 
-// color utility classes: backgrounds
+// Colour utilities
 .bg-weiss {
     background-color: $color-weiss;
 }
@@ -97,7 +94,6 @@ h5 {
     background-color: $color-text;
 }
 
-// color utility classes: text
 .text-weiss {
     color: $color-weiss;
 }
@@ -122,7 +118,6 @@ h5 {
     color: $color-textlight;
 }
 
-// color utility classes: borders
 .border-weiss {
     border-color: $color-weiss;
 }
@@ -139,13 +134,7 @@ h5 {
     border-color: $color-text;
 }
 
-@media (min-width: 768px) {
-    .home .section-label {
-        transform: translateY(-100%);
-    }
-}
-
-// staggered grid reveal: class added by main.js, delay set inline
+// Staggered reveal for card grids: class and delay set by main.js
 .sp-reveal {
     opacity: 0;
     transform: translateY(1.5rem);
@@ -157,23 +146,28 @@ h5 {
     }
 }
 
-// components
+// Components
+@import "links";
 @import "buttons";
 @import "media";
 @import "breadcrumb";
+@import "page-heading";
+@import "rich-text";
 @import "lightbox";
 
-// layout
+// Layout and pages
 @import "header";
 @import "front-page";
+@import "intervento-card";
 @import "intervento";
+@import "interventi-archive";
 @import "chi-siamo";
 @import "servizi";
 @import "contatti";
 @import "footer";
 
-// after the imports: needs $header-height from _header.scss
-// desktop sticky column; main.js adds .no-sticky when it's taller than the viewport
+// Sticky desktop column. Defined after the imports because it needs $header-height;
+// main.js adds .no-sticky when the column is taller than the viewport.
 .sp-sticky {
     @media (min-width: 992px) {
         align-self: flex-start;

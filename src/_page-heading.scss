@@ -1,0 +1,57 @@
+.hero-photo {
+    overflow: hidden;
+}
+
+.page-heading {
+
+    &__breadcrumb {
+        @include type('mono-body-small');
+
+        a {
+            color: inherit;
+        }
+
+        a:active {
+            color: $color-accent;
+        }
+
+        @media (hover: hover) {
+            a:hover {
+                color: $color-accent;
+            }
+        }
+    }
+
+    &__title {
+        max-width: 1000px;
+        overflow: hidden;
+
+        h1 {
+            padding-bottom: 0.2em;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .page-heading__title h1 {
+        transform: translateY(100%);
+        animation: page-title-in 0.7s ease-in-out forwards;
+    }
+
+    .hero-photo {
+        clip-path: inset(0 0 100% 0);
+        animation: hero-photo-reveal 1.2s ease-in-out forwards;
+    }
+}
+
+@keyframes page-title-in {
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-photo-reveal {
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}

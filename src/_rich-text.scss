@@ -1,0 +1,49 @@
+// Editor content: intervento description and Chi siamo text
+.intervento__descrizione,
+.chi-siamo__main .entry-content {
+    *:first-child {
+        margin-top: -0.1em !important;
+    }
+
+    p+p {
+        margin-top: 1.5rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 0.8em 0 0.4em;
+    }
+
+    blockquote {
+        padding-left: 2rem;
+        margin: 1rem 0;
+        font-family: $secondary-font;
+        font-weight: $secondary-font-regular;
+    }
+
+    a {
+        color: $color-accent !important;
+    }
+
+    ul,
+    ol {
+        padding-left: 2rem;
+        margin: 0.75rem 0;
+
+        li {
+            margin: 0.25rem 0;
+        }
+    }
+
+    ul li {
+        list-style: square;
+    }
+
+    ol li {
+        list-style: decimal;
+    }
+}

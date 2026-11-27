@@ -1,9 +1,9 @@
 .front-page {
 
-    // load-in reveal: a decorative curtain grows from the top (see @media below)
+    // Hero: a red curtain grows from the top on load (animation below)
     &__hero {
         position: relative;
-        overflow: hidden; // clips the curtain and content
+        overflow: hidden;
 
         &::before {
             content: '';
@@ -13,16 +13,22 @@
         }
 
         .container {
-            position: relative; // above the curtain
+            position: relative;
             z-index: 1;
         }
     }
 
-    &__banner .container {
-        overflow: hidden; // clips the reveal mask below
+    &__headline {
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
-    // decorative vertical divider — no bootstrap equivalent
+    &__banner .container {
+        overflow: hidden;
+    }
+
+    // Vertical divider line, drawn on scroll from tablet up
     &__divider {
         width: 1px;
         margin: 0 auto;
@@ -56,7 +62,7 @@
                 color: $color-accent
             }
 
-            // keep last: beats the b/strong rule by source order
+            // Must stay last to override the b/strong sizes
             @media (max-width: 767.98px) {
                 p,
                 b,
@@ -67,107 +73,15 @@
             }
         }
     }
+}
 
-    &__intervento {
-        text-decoration: none;
-        color: inherit;
-
-        &-img {
-            display: block;
-            width: 100%;
-            max-height: 420px; // caps portrait photos
-            overflow: hidden;
-
-            img {
-                height: auto;
-            }
-        }
-
-        &:active &-img::after {
-            border-width: 15px;
-        }
-
-        @media (hover: hover) {
-            &:hover &-img::after {
-                border-width: 15px;
-            }
-        }
-
-        &-title {
-            display: block;
-            font-weight: $primary-font-medium;
-        }
+@media (min-width: 768px) {
+    .home .section-label {
+        transform: translateY(-100%);
     }
 }
 
-// intervento card grids: subgrid rows align photo bottoms and title tops.
-// Bootstrap gutter margins are cancelled, only --bs-gutter-* is used.
-.intervento-cards {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: var(--bs-gutter-x);
-    row-gap: var(--bs-gutter-y);
-    margin: 0;
-
-    @media (min-width: 768px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (min-width: 992px) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    > .col {
-        display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
-        row-gap: 1rem;
-        width: auto;
-        margin: 0;
-        padding: 0;
-    }
-
-    .front-page__intervento {
-        display: grid;
-        grid-row: span 2;
-        grid-template-rows: subgrid;
-    }
-
-    .front-page__intervento-img {
-        align-self: end;
-    }
-
-    .front-page__intervento-title {
-        grid-row: 2; // stays in the title row even when a card has no photo
-        align-self: start;
-    }
-}
-
-// centered last row: double tracks, a short last row starts one track in
-.intervento-cards--centered {
-    @media (min-width: 768px) and (max-width: 991.98px) {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-
-        > .col { grid-column: span 2; }
-
-        // odd count: the last card is alone on its row
-        > .col:last-child:nth-child(2n + 1) { grid-column: 2 / span 2; }
-    }
-
-    @media (min-width: 992px) {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-
-        > .col { grid-column: span 2; }
-
-        // one card on the last row: in the middle
-        > .col:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
-
-        // two cards on the last row: shifted one track
-        > .col:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
-    }
-}
-
-// home load-in animation (skipped for reduced motion)
+// Load-in animation, skipped with reduced motion
 @media (prefers-reduced-motion: no-preference) {
     .front-page {
         &__hero {
@@ -183,7 +97,6 @@
             }
         }
 
-        // starts in sync with the hero content slide-up (same 0.4s delay)
         &__banner .container {
             clip-path: inset(0 0 100% 0);
             animation: front-page-banner-reveal 1.2s ease-in-out forwards;
