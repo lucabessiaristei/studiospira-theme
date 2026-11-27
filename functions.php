@@ -16,6 +16,7 @@ require_once get_stylesheet_directory() . '/inc/acf-chi-siamo.php';
 require_once get_stylesheet_directory() . '/inc/footer-settings.php';
 require_once get_stylesheet_directory() . '/inc/contact-form.php';
 require_once get_stylesheet_directory() . '/inc/smtp.php';
+require_once get_stylesheet_directory() . '/inc/cache-purge.php';
 require_once get_stylesheet_directory() . '/inc/polylang-strings.php';
 require_once get_stylesheet_directory() . '/inc/i18n-fields.php';
 require_once get_stylesheet_directory() . '/inc/rest-interventi.php';
