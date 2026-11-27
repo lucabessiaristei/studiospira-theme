@@ -7,14 +7,19 @@
     if (!header || !hero) return;
 
     var ticking = false;
+    // dead zone around the threshold: sub-pixel jitter when the scroll stops
+    // right at the hero's edge would otherwise flip the colour back and forth
+    var HYSTERESIS = 8;
 
     // live rect: a cached threshold goes stale on layout shifts
     function apply() {
         ticking = false;
-        header.classList.toggle(
-            'is-scrolled',
-            hero.getBoundingClientRect().bottom <= header.offsetHeight
-        );
+        var bottom = hero.getBoundingClientRect().bottom;
+        var line = header.offsetHeight;
+        var scrolled = header.classList.contains('is-scrolled');
+
+        if (!scrolled && bottom <= line - HYSTERESIS) header.classList.add('is-scrolled');
+        else if (scrolled && bottom > line + HYSTERESIS) header.classList.remove('is-scrolled');
     }
 
     function onScroll() {
