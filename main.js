@@ -408,6 +408,25 @@
         if (e.key === 'Escape')     close();
         if (e.key === 'ArrowLeft')  step(-1);
         if (e.key === 'ArrowRight') step(1);
+
+        // focus stays inside the dialog
+        if (e.key === 'Tab') {
+            var focusable = Array.prototype.filter.call(root.querySelectorAll('button'), function (b) {
+                return !b.hidden && b.offsetParent !== null;
+            });
+            if (!focusable.length) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            var inside = root.contains(document.activeElement);
+
+            if (e.shiftKey && (document.activeElement === first || !inside)) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
     });
 
     // breakpoint crossed: rebuild in the other mode at the same photo
@@ -564,8 +583,21 @@
     var mqHover = window.matchMedia('(hover: hover)');
     var mqDesktop = window.matchMedia('(min-width: 992px)');
 
+    // aria-expanded mirrors what opens the menu in CSS: focus, hover or .is-open
+    function syncExpanded(filter) {
+        var toggle = filter.querySelector('.interventi-filter__toggle');
+        if (!toggle) return;
+        var open = filter.classList.contains('is-open')
+            || filter.matches(':focus-within')
+            || (mqHover.matches && filter.matches(':hover'));
+        toggle.setAttribute('aria-expanded', String(open));
+    }
+
     function closeAllMenus() {
-        filters.forEach(function (f) { f.classList.remove('is-open'); });
+        filters.forEach(function (f) {
+            f.classList.remove('is-open');
+            syncExpanded(f);
+        });
     }
 
     mqDesktop.addEventListener('change', closeAllMenus);
@@ -582,6 +614,9 @@
     function updateFilterState(filter) {
         var selectedOption = filter.querySelector('.interventi-filter__option.is-selected');
         filter.classList.toggle('has-selection', !!selectedOption);
+        filter.querySelectorAll('.interventi-filter__option').forEach(function (o) {
+            o.setAttribute('aria-pressed', String(o.classList.contains('is-selected')));
+        });
 
         var anySelection = false;
         filters.forEach(function (f) {
@@ -609,13 +644,23 @@
                 var wasOpen = filter.classList.contains('is-open');
                 closeAllMenus();
                 if (!wasOpen) filter.classList.add('is-open');
+                syncExpanded(filter);
             });
         }
+
+        ['focusin', 'mouseenter', 'mouseleave'].forEach(function (type) {
+            filter.addEventListener(type, function () { syncExpanded(filter); });
+        });
+        // focus has moved on only after focusout
+        filter.addEventListener('focusout', function () {
+            window.setTimeout(function () { syncExpanded(filter); }, 0);
+        });
 
         options.forEach(function (option) {
             option.addEventListener('click', function (event) {
                 if (!mqHover.matches) {
                     filter.classList.remove('is-open');
+                    syncExpanded(filter);
                     // blur on tap so :focus-within doesn't hold the menu open (keyboard keeps focus)
                     if (event.detail > 0) option.blur();
                 }
@@ -662,6 +707,7 @@
 
     var gridWrap = document.querySelector('.interventi-grid-wrap');
     var emptyState = document.querySelector('.interventi-grid__empty');
+    var statusEl = document.querySelector('.interventi-grid__status');
     var moreWrap = document.querySelector('.interventi-more');
     var moreBtn = moreWrap ? moreWrap.querySelector('.interventi-more__btn') : null;
 
@@ -786,7 +832,17 @@
 
         if (gridWrap) gridWrap.classList.toggle('is-empty', isVisible);
         emptyState.classList.toggle('is-visible', isVisible);
-        emptyState.setAttribute('aria-hidden', String(!isVisible));
+    }
+
+    // screen readers: number of results, or the empty message
+    function announceResults() {
+        if (!statusEl) return;
+        var count = cols.filter(matches).length;
+        var text = count
+            ? (statusEl.dataset.template || '%d').replace('%d', count)
+            : (emptyState ? emptyState.textContent.trim() : '');
+        statusEl.textContent = '';
+        window.setTimeout(function () { statusEl.textContent = text; }, 100);
     }
 
     if (gridWrap) {
@@ -805,6 +861,7 @@
         activeFilters[e.detail.filter] = e.detail.value;
         limit = PAGE_SIZE; // a new filter starts again from the first batch
         applyFilters();
+        announceResults();
     });
 
     if (moreBtn) {

@@ -100,6 +100,11 @@ const SP_SIZES_FULL = '(min-width: 1400px) 1272px, (min-width: 1200px) 1092px, (
 // one card of the 3 / 2 / 1-column intervento grids
 const SP_SIZES_CARD = '(min-width: 1400px) 380px, (min-width: 992px) 30vw, (min-width: 768px) 45vw, calc(100vw - 3rem)';
 
+// Screen-reader note for links that open in a new tab
+function sp_new_tab_hint() {
+    return '<span class="visually-hidden"> (' . esc_html(pll__('si apre in una nuova scheda')) . ')</span>';
+}
+
 // $image: ACF image array or attachment ID. Lazy unless $attrs says otherwise.
 function sp_image($image, $size, $sizes, $attrs = []) {
     $id = is_array($image) ? ($image['ID'] ?? 0) : (int) $image;

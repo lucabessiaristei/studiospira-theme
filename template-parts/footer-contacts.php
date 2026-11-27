@@ -14,7 +14,7 @@ $contatti_telefono  = in_array('telefono', $fields, true) ? get_option('sp_conta
             <h5 class="secondary-font fs-body-small <?php echo esc_attr($label_class); ?>"><?php pll_e('Indirizzo'); ?></h5>
             <a href="https://www.google.com/maps/search/?api=1&query=<?php echo urlencode($contatti_indirizzo); ?>"
                target="_blank" rel="noopener" class="fs-body mb-0">
-                <?php echo esc_html($contatti_indirizzo); ?>
+                <?php echo esc_html($contatti_indirizzo); ?><?php echo sp_new_tab_hint(); ?>
             </a>
         </div>
     <?php endif; ?>

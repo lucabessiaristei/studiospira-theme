@@ -64,10 +64,10 @@
                 <div class="footer-bottom fs-body-small w-100 d-flex flex-column flex-lg-row justify-content-lg-center gap-4 gap-lg-d text-weiss-75">
                     <p class="mb-0">&copy; <?php echo esc_html(date('Y')); ?> Spira</p>
 
-                    <nav class="footer-policies d-flex flex-wrap gap-4">
+                    <nav class="footer-policies d-flex flex-wrap gap-4" aria-label="<?php echo esc_attr(pll__('Note legali')); ?>">
                         <a href="<?php echo esc_url(sp_page_url('privacy-policy')); ?>"><?php pll_e('Privacy Policy'); ?></a>
                         <?php if (sp_parita_pdf_url()) : ?>
-                            <a href="<?php echo esc_url(sp_parita_pdf_url()); ?>" target="_blank" rel="noopener"><?php pll_e('Politica per la parità di genere'); ?></a>
+                            <a href="<?php echo esc_url(sp_parita_pdf_url()); ?>" target="_blank" rel="noopener"><?php pll_e('Politica per la parità di genere'); ?><?php echo sp_new_tab_hint(); ?></a>
                         <?php endif; ?>
                         <?php // only once the page exists, it 404s otherwise ?>
                         <?php if (get_page_by_path('cookie-policy')) : ?>
@@ -75,7 +75,7 @@
                         <?php endif; ?>
                     </nav>
 
-                    <p class="footer-credits mb-0"><?php pll_e('Design e Sviluppo'); ?> <a href="/">Filippo Viciani</a> & <a href="/">Luca Bessi Aristei</a></p>
+                    <p class="footer-credits mb-0"><?php pll_e('Design e Sviluppo'); ?> <a href="https://www.linkedin.com/in/filippo-viciani/" target="_blank" rel="noopener">Filippo Viciani<?php echo sp_new_tab_hint(); ?></a> & <a href="https://www.linkedin.com/in/lucabessiaristei/" target="_blank" rel="noopener">Luca Bessi Aristei<?php echo sp_new_tab_hint(); ?></a></p>
                 </div>
 
             </div>

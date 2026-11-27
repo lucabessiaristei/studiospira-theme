@@ -52,7 +52,7 @@ $galleria     = sp_intervento_galleria();
                                     <span><?php echo esc_html(sp_title_i18n($aid)); ?></span>
                                     <a href="<?php echo esc_url($a_url); ?>" class="sp-btn ghost"
                                        <?php echo $a_dl ? 'download' : 'target="_blank" rel="noopener"'; ?>>
-                                        <?php pll_e('Leggi articolo'); ?>
+                                        <?php pll_e('Leggi articolo'); ?><?php if (!$a_dl) echo sp_new_tab_hint(); ?>
                                     </a>
                                 </div>
                             <?php endforeach; ?>
@@ -142,10 +142,14 @@ $galleria     = sp_intervento_galleria();
 
                 <div class="pt-4 pt-lg-5 border-top">
                     <div class="row row-cols-2 row-cols-lg-3 g-3 g-md-4 align-items-start">
-                        <?php foreach ($galleria as $img_id) : ?>
+                        <?php foreach ($galleria as $g => $img_id) :
+                            // fallback name for photos without alt text
+                            $g_label = trim((string) get_post_meta($img_id, '_wp_attachment_image_alt', true)) === ''
+                                ? ' aria-label="' . esc_attr(sprintf(pll__('Apri foto %d'), $g + 1)) . '"' : '';
+                        ?>
                             <div class="col">
                                 <a href="<?php echo esc_url(wp_get_attachment_image_url($img_id, 'large')); ?>"
-                                   data-lightbox="galleria-<?php the_ID(); ?>">
+                                   data-lightbox="galleria-<?php the_ID(); ?>"<?php echo $g_label; ?>>
                                     <span class="intervento__galleria-img hover-border-img">
                                         <?php echo sp_image($img_id, 'large', '(min-width: 1400px) 380px, (min-width: 992px) 30vw, 45vw'); ?>
                                     </span>

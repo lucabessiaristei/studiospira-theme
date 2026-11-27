@@ -3,7 +3,7 @@
 
     <div class="lightbox__container">
         <div class="lightbox__header">
-            <p class="lightbox__counter secondary-font fs-mono-body text-weiss"></p>
+            <p class="lightbox__counter secondary-font fs-mono-body text-weiss" aria-live="polite" aria-atomic="true"></p>
 
             <button type="button" class="lightbox__close sp-btn ghost" data-lightbox-close>
                 <?php pll_e('Chiudi'); ?>

@@ -3,9 +3,9 @@
     <div class="contatti__main col-12 col-lg-7">
 
         <?php if (isset($_GET['contatti']) && $_GET['contatti'] === 'success') : ?>
-            <p class="contatti__form-message contatti__form-message--success"><?php pll_e("Messaggio inviato, grazie! Ti risponderemo il prima possibile."); ?></p>
+            <p class="contatti__form-message contatti__form-message--success" role="status"><?php pll_e("Messaggio inviato, grazie! Ti risponderemo il prima possibile."); ?></p>
         <?php elseif (isset($_GET['contatti']) && $_GET['contatti'] === 'error') : ?>
-            <p class="contatti__form-message contatti__form-message--error"><?php pll_e("Non è stato possibile inviare il messaggio. Controlla i campi obbligatori e riprova."); ?></p>
+            <p class="contatti__form-message contatti__form-message--error" role="alert"><?php pll_e("Non è stato possibile inviare il messaggio. Controlla i campi obbligatori e riprova."); ?></p>
         <?php endif; ?>
 
         <form class="contatti__form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">

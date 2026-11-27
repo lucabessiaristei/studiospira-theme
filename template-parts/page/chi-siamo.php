@@ -58,14 +58,14 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
         <?php if ($certificazione) : ?>
             <div class="chi-siamo__certificazione w-100 mt-5 mt-lg-0">
                 <div class="chi-siamo__certificazione-loghi d-flex flex-wrap mb-4 align-items-center justify-content-start">
-                    <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/iso_9001.svg'); ?>" alt="">
-                    <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/uni_pdr_125.svg'); ?>" alt="">
-                    <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/accredia.svg'); ?>" alt="">
+                    <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/iso_9001.svg'); ?>" alt="ISO 9001">
+                    <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/uni_pdr_125.svg'); ?>" alt="UNI/PdR 125">
+                    <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/accredia.svg'); ?>" alt="Accredia">
                 </div>
                 <p class="chi-siamo__certificazione-testo fs-body-small text-textlight mb-0"><?php echo nl2br(esc_html($certificazione)); ?></p>
                 <?php if (sp_parita_pdf_url()) : ?>
                     <p class="chi-siamo__certificazione-testo fs-body-small text-textlight mt-3 mb-0">
-                        <a href="<?php echo esc_url(sp_parita_pdf_url()); ?>" target="_blank" rel="noopener"><?php pll_e('Politica per la parità di genere'); ?></a>
+                        <a href="<?php echo esc_url(sp_parita_pdf_url()); ?>" target="_blank" rel="noopener"><?php pll_e('Politica per la parità di genere'); ?><?php echo sp_new_tab_hint(); ?></a>
                     </p>
                 <?php endif; ?>
             </div>
@@ -87,7 +87,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                             <span><?php echo esc_html(sp_title_i18n($aid)); ?></span>
                             <a href="<?php echo esc_url($a_url); ?>" class="sp-btn ghost no-underline"
                                 <?php echo $a_dl ? 'download' : 'target="_blank" rel="noopener"'; ?>>
-                                <?php pll_e('Leggi articolo'); ?>
+                                <?php pll_e('Leggi articolo'); ?><?php if (!$a_dl) echo sp_new_tab_hint(); ?>
                             </a>
                         </div>
                     <?php endforeach; ?>
@@ -119,7 +119,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                                     <h4 class="mb-3">
                                         <?php if ($p_url) : ?>
                                             <a href="<?php echo esc_url($p_url); ?>" class="chi-siamo__pubblicazione-title-link"
-                                                <?php echo $p_link_attrs; ?>><?php echo esc_html(sp_title_i18n($pid)); ?></a>
+                                                <?php echo $p_link_attrs; ?>><?php echo esc_html(sp_title_i18n($pid)); ?><?php if (!$p_dl) echo sp_new_tab_hint(); ?></a>
                                         <?php else : ?>
                                             <?php echo esc_html(sp_title_i18n($pid)); ?>
                                         <?php endif; ?>
@@ -172,7 +172,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                             <div class="chi-siamo__pubblicazione-cover position-md-relative">
                                 <?php if ($p_copertina) : ?>
                                     <?php if ($p_url) : ?>
-                                        <a href="<?php echo esc_url($p_url); ?>" class="chi-siamo__pubblicazione-cover-link"
+                                        <a href="<?php echo esc_url($p_url); ?>" class="chi-siamo__pubblicazione-cover-link" aria-hidden="true" tabindex="-1"
                                             <?php echo $p_link_attrs; ?>>
                                         <?php endif; ?>
                                         <?php echo sp_image($p_copertina, 'medium_large', '(max-width: 767.98px) 40vw, 200px', ['class' => 'chi-siamo__pubblicazione-cover-img']); ?>
@@ -185,7 +185,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                                     <div class="chi-siamo__pubblicazione-cta dark position-md-absolute bottom-0 w-100">
                                         <a href="<?php echo esc_url($p_url); ?>" class="sp-btn w-100 justify-content-center"
                                             <?php echo $p_link_attrs; ?>>
-                                            <span class="sp-btn__label"><?php echo esc_html($p_dl ? pll__('Scarica') : pll__('Compra')); ?></span>
+                                            <span class="sp-btn__label"><?php echo esc_html($p_dl ? pll__('Scarica') : pll__('Compra')); ?></span><?php if (!$p_dl) echo sp_new_tab_hint(); ?>
                                         </a>
                                     </div>
                                 <?php endif; ?>

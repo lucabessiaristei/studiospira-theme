@@ -70,10 +70,12 @@ function sp_page_url($it_slug) {
     return get_permalink($page);
 }
 
-function sp_logo($variant = 'black') {
+// $duplicate: a second copy of the logo link, hidden from screen readers and Tab
+function sp_logo($variant = 'black', $duplicate = false) {
     $file = ($variant === 'white') ? 'spira-logo-bianco-thick.svg' : 'spira-logo-colore-thick.svg';
     $url = get_stylesheet_directory_uri() . '/assets/logo/' . $file;
-    return '<a href="' . esc_url(home_url('/')) . '" class="site-logo site-logo-' . esc_attr($variant) . '">'
+    $extra = $duplicate ? ' aria-hidden="true" tabindex="-1"' : '';
+    return '<a href="' . esc_url(home_url('/')) . '" class="site-logo site-logo-' . esc_attr($variant) . '"' . $extra . '>'
          . '<img src="' . esc_url($url) . '" alt="' . esc_attr(get_bloginfo('name')) . '">'
          . '</a>';
 }

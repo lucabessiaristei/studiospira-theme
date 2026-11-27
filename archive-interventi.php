@@ -38,9 +38,11 @@
                             </div>
                         <?php endwhile; ?>
                     </div>
-                    <p class="interventi-grid__empty" role="status" aria-live="polite" aria-hidden="true">
+                    <p class="interventi-grid__empty" aria-hidden="true">
                         <?php pll_e('Nessun intervento corrispondente ai filtri'); ?>
                     </p>
+                    <?php // announces the result count after filtering (main.js) ?>
+                    <p class="interventi-grid__status visually-hidden" role="status" data-template="<?php echo esc_attr(pll__('Interventi trovati: %d')); ?>"></p>
                 </div>
 
                 <div class="interventi-more dark mt-4 mt-md-5 mt-lg-b text-md-center"<?php if ($wp_query->post_count <= 9) echo ' hidden'; ?>>

@@ -42,13 +42,13 @@ $interventi_filter_groups = [
             if (!$group['options']) continue;
         ?>
             <div class="interventi-filter" data-filter="<?php echo esc_attr($key); ?>">
-                <button type="button" class="interventi-filter__toggle sp-btn ghost sp-small no-underline">
+                <button type="button" class="interventi-filter__toggle sp-btn ghost sp-small no-underline" aria-expanded="false">
                     <?php echo esc_html($group['label']); ?>
                     <span class="interventi-filter__toggle-clear" aria-hidden="true">&times;</span>
                 </button>
                 <div class="interventi-filter__menu">
                     <?php foreach ($group['options'] as $option) : ?>
-                        <button type="button" class="interventi-filter__option" data-value="<?php echo esc_attr($option['value']); ?>">
+                        <button type="button" class="interventi-filter__option" data-value="<?php echo esc_attr($option['value']); ?>" aria-pressed="false">
                             <span class="interventi-filter__option-label"><?php echo esc_html($option['label']); ?></span>
                             <span class="interventi-filter__tick" aria-hidden="true"></span>
                         </button>

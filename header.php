@@ -9,6 +9,8 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<a class="skip-link sp-btn sp-small visually-hidden-focusable" href="#primary"><span class="sp-btn__label"><?php pll_e('Vai al contenuto'); ?></span></a>
+
 <div id="page" class="site">
 
     <header id="masthead" class="site-header fixed-top">
@@ -16,7 +18,7 @@
             <div class="site-branding h-100">
                 <?php if (is_front_page()) : ?>
                     <?php echo sp_logo('white'); ?>
-                    <?php echo sp_logo('black'); ?>
+                    <?php echo sp_logo('black', true); ?>
                 <?php else : ?>
                     <?php echo sp_logo('black'); ?>
                 <?php endif; ?>
@@ -27,7 +29,7 @@
                 <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
 
-            <nav class="main-navigation" aria-label="Primary navigation">
+            <nav class="main-navigation" aria-label="<?php echo esc_attr(pll__('Navigazione principale')); ?>">
                 <div class="main-navigation__inner container px-4">
                 <?php wp_nav_menu([
                     'theme_location' => 'primary',
