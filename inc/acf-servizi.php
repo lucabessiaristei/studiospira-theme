@@ -356,6 +356,8 @@ add_action('acf/render_field/key=field_servizi_icona', function($field) {
         .sp-icon-picker__item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; border: 1px solid transparent; background: none; cursor: pointer; color: #1d2327; }
         .sp-icon-picker__item svg { width: 32px; height: 32px; color: #7C1715; }
         .sp-icon-picker__item span { font-size: 10px; line-height: 1.2; text-align: center; word-break: break-word; color: #646970; }
+        /* display:flex above would otherwise override [hidden] and break the search */
+        .sp-icon-picker__item[hidden] { display: none; }
         .sp-icon-picker__item:hover { border-color: #c3c4c7; }
         .sp-icon-picker__item.is-selected { border-color: #2271b1; box-shadow: inset 0 0 0 1px #2271b1; }
     </style>

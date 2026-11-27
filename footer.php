@@ -66,6 +66,9 @@
 
                     <nav class="footer-policies d-flex flex-wrap gap-4">
                         <a href="<?php echo esc_url(sp_page_url('privacy-policy')); ?>"><?php pll_e('Privacy Policy'); ?></a>
+                        <?php if (sp_parita_pdf_url()) : ?>
+                            <a href="<?php echo esc_url(sp_parita_pdf_url()); ?>" target="_blank" rel="noopener"><?php pll_e('Politica per la parità di genere'); ?></a>
+                        <?php endif; ?>
                         <?php // only once the page exists, it 404s otherwise ?>
                         <?php if (get_page_by_path('cookie-policy')) : ?>
                             <a href="<?php echo esc_url(sp_page_url('cookie-policy')); ?>"><?php pll_e('Cookie Policy'); ?></a>

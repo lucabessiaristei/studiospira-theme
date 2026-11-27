@@ -63,6 +63,11 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                     <img class="chi-siamo__certificazione-img" src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/certificazioni/accredia.svg'); ?>" alt="">
                 </div>
                 <p class="chi-siamo__certificazione-testo fs-body-small text-textlight mb-0"><?php echo nl2br(esc_html($certificazione)); ?></p>
+                <?php if (sp_parita_pdf_url()) : ?>
+                    <p class="chi-siamo__certificazione-testo fs-body-small text-textlight mt-3 mb-0">
+                        <a href="<?php echo esc_url(sp_parita_pdf_url()); ?>" target="_blank" rel="noopener"><?php pll_e('Politica per la parità di genere'); ?></a>
+                    </p>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
 

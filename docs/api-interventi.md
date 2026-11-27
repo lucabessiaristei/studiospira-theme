@@ -97,7 +97,9 @@ Fields:
 |---|---|---|
 | `copertina` | attachment ID | banner photo, 16:9 |
 | `anno_inizio`, `anno_fine` | integer | 1900–2100 |
-| `posizione`, `committenza`, `budget` | string | |
+| `title` | string | max 100 characters, longer is rejected (400) |
+| `posizione` | string | an Italian province name exactly as in `SP_PROVINCE_ITALIANE` (`inc/acf-interventi.php`), e.g. `Firenze`, `La Spezia`, `L'Aquila` |
+| `committenza`, `budget` | string | |
 | `team` | string | one name per line |
 | `categoria` | string | code, e.g. `2.04` |
 | `destinazione_uso` | array of term IDs | |

@@ -140,3 +140,44 @@ add_action('pre_get_posts', function($query) {
     $query->set('posts_per_page', -1);
     $query->set('no_found_rows', true);
 });
+
+// --- Title length -------------------------------------------------------------
+// the longest title (91 chars, English) rounded up; keeps cards and headings in shape
+
+const SP_INTERVENTI_TITLE_MAX = 100;
+
+// editor: hard limit and live counter under the title
+add_action('admin_footer-post.php', 'sp_interventi_title_counter');
+add_action('admin_footer-post-new.php', 'sp_interventi_title_counter');
+function sp_interventi_title_counter() {
+    $screen = get_current_screen();
+    if (!$screen || $screen->post_type !== 'interventi') return;
+    ?>
+    <script>
+    (function () {
+        var title = document.getElementById('title');
+        if (!title) return;
+        var max = <?php echo (int) SP_INTERVENTI_TITLE_MAX; ?>;
+        title.maxLength = max;
+        var counter = document.createElement('p');
+        counter.className = 'description';
+        title.closest('#titlewrap').after(counter);
+        function update() { counter.textContent = title.value.length + ' / ' + max + ' caratteri'; }
+        title.addEventListener('input', update);
+        update();
+    })();
+    </script>
+    <?php
+}
+
+// REST (API imports, block editor): reject longer titles
+add_filter('rest_pre_insert_interventi', function($prepared_post) {
+    if (!isset($prepared_post->post_title)) return $prepared_post;
+    $length = mb_strlen(wp_strip_all_tags($prepared_post->post_title));
+    if ($length <= SP_INTERVENTI_TITLE_MAX) return $prepared_post;
+    return new WP_Error(
+        'sp_title_too_long',
+        sprintf('Il titolo supera %d caratteri (%d).', SP_INTERVENTI_TITLE_MAX, $length),
+        ['status' => 400]
+    );
+});

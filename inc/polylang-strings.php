@@ -48,6 +48,7 @@ add_action('init', function() {
         'Parlaci del tuo edificio',
         'Privacy policy',
         'Privacy Policy',
+        'Politica per la parità di genere',
         'Prossimo intervento',
         'Pubblicazioni',
         'Reset filtri',

@@ -24,6 +24,7 @@ add_action('admin_init', function() {
     register_setting('sp_footer', 'sp_footer_registro_imprese', ['sanitize_callback' => 'sanitize_text_field']);
     register_setting('sp_footer', 'sp_footer_capitale_sociale', ['sanitize_callback' => 'sanitize_text_field']);
     register_setting('sp_footer', 'sp_footer_piva',             ['sanitize_callback' => 'sanitize_text_field']);
+    register_setting('sp_footer', 'sp_footer_parita_pdf',       ['sanitize_callback' => 'absint']);
 
     add_settings_section('sp_footer_contatti', 'Contatti', '__return_false', 'footer-settings');
 
@@ -160,7 +161,64 @@ add_action('admin_init', function() {
         'footer-settings',
         'sp_footer_societa'
     );
+
+    add_settings_section('sp_footer_documenti', 'Documenti', '__return_false', 'footer-settings');
+
+    add_settings_field(
+        'sp_footer_parita_pdf',
+        'Politica per la parità di genere',
+        function() {
+            $id  = (int) get_option('sp_footer_parita_pdf');
+            $url = $id ? wp_get_attachment_url($id) : '';
+            ?>
+            <div class="sp-footer-pdf">
+                <input type="hidden" name="sp_footer_parita_pdf" value="<?php echo esc_attr($url ? $id : ''); ?>">
+                <p class="sp-footer-pdf__file"<?php echo $url ? '' : ' hidden'; ?>>
+                    <a href="<?php echo esc_url($url); ?>" target="_blank" rel="noopener"><?php echo esc_html($url ? wp_basename($url) : ''); ?></a>
+                </p>
+                <button type="button" class="button sp-footer-pdf__choose">Scegli PDF</button>
+                <button type="button" class="button-link sp-footer-pdf__remove"<?php echo $url ? '' : ' hidden'; ?>>Rimuovi</button>
+                <p class="description">Il PDF linkato nel footer accanto a Privacy Policy e nella pagina Chi siamo, sotto la certificazione. Se vuoto i link non vengono mostrati.</p>
+            </div>
+            <script>
+            (function ($) {
+                var root = $('.sp-footer-pdf'), frame;
+                var input = root.find('input'), file = root.find('.sp-footer-pdf__file'), remove = root.find('.sp-footer-pdf__remove');
+                root.find('.sp-footer-pdf__choose').on('click', function () {
+                    if (!frame) {
+                        frame = wp.media({ title: 'Scegli il PDF', library: { type: 'application/pdf' }, multiple: false });
+                        frame.on('select', function () {
+                            var pdf = frame.state().get('selection').first().toJSON();
+                            input.val(pdf.id);
+                            file.prop('hidden', false).find('a').attr('href', pdf.url).text(pdf.filename);
+                            remove.prop('hidden', false);
+                        });
+                    }
+                    frame.open();
+                });
+                remove.on('click', function () {
+                    input.val('');
+                    file.prop('hidden', true);
+                    remove.prop('hidden', true);
+                });
+            })(jQuery);
+            </script>
+            <?php
+        },
+        'footer-settings',
+        'sp_footer_documenti'
+    );
 });
+
+add_action('admin_enqueue_scripts', function($hook) {
+    if ($hook === 'toplevel_page_footer-settings') wp_enqueue_media();
+});
+
+// URL of the gender equality policy PDF, '' if not set
+function sp_parita_pdf_url() {
+    $id = (int) get_option('sp_footer_parita_pdf');
+    return $id ? (string) wp_get_attachment_url($id) : '';
+}
 
 function sp_render_footer_settings_page() {
     ?>
