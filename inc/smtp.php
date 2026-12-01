@@ -7,7 +7,7 @@
 //   define('SP_SMTP_PASS', '...');
 // Without them WordPress falls back to PHP mail().
 
-define('SP_MAIL_FROM', 'info@studiospira.com');
+define('SP_MAIL_FROM', 'info@studiospira.it');
 
 add_filter('wp_mail_from', fn() => SP_MAIL_FROM);
 add_filter('wp_mail_from_name', fn() => 'Studio Spira');
