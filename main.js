@@ -218,11 +218,13 @@
 
     // --- scroller infinito, sotto md ---
 
-    // [last, ...all, first]: landing on a clone jumps to the real slide
+    // [...all, ...all, ...all]: the middle copy is the real one; once a swipe settles in an
+    // outer copy it jumps back to the middle, so a swipe never ends at the scroller's edge
+    // (at the edge iOS's bounce swallowed the jump and the loop stopped going backwards)
     function buildTrack() {
         var list = items();
         var slides = list.length > 1
-            ? [list[list.length - 1]].concat(list, [list[0]])
+            ? list.concat(list, list)
             : list;
 
         track.innerHTML = '';
@@ -242,8 +244,8 @@
     }
 
     function positionTrack() {
-        var offset = items().length > 1 ? 1 : 0;
-        shownPos = currentIndex + offset;
+        var n = items().length;
+        shownPos = currentIndex + (n > 1 ? n : 0);
         track.scrollLeft = shownPos * track.clientWidth;
     }
 
@@ -251,7 +253,7 @@
     function posToIndex(pos) {
         var n = items().length;
         if (n < 2) return 0;
-        return (pos - 1 + n) % n;
+        return ((pos % n) + n) % n;
     }
 
     // counter follows the swipe: switches once the next photo fills 60% of the screen
@@ -270,25 +272,20 @@
         setCounter();
     }
 
-    // CSS snap stops on one photo per swipe; once still, a clone is swapped for its real slide
+    // CSS snap stops on one photo per swipe; once still, an outer copy is swapped for the middle one
     function onTrackSettled() {
-        var list  = items();
+        var n     = items().length;
         var width = track.clientWidth;
 
-        if (list.length < 2 || !width || dragging) return;
+        if (n < 2 || !width || dragging) return;
 
         var pos = Math.round(track.scrollLeft / width);
+        var real = posToIndex(pos) + n;
 
-        if (pos === 0) {
-            pos = list.length;
-            track.scrollLeft = pos * width;
-        } else if (pos === list.length + 1) {
-            pos = 1;
-            track.scrollLeft = width;
-        }
+        if (real !== pos) track.scrollLeft = real * width;
 
-        shownPos = pos;
-        currentIndex = pos - 1;
+        shownPos = real;
+        currentIndex = real - n;
         setCounter();
     }
 
