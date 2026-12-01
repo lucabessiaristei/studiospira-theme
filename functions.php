@@ -9,6 +9,7 @@ require_once get_stylesheet_directory() . '/inc/cpt-articoli.php';
 require_once get_stylesheet_directory() . '/inc/acf-articoli.php';
 require_once get_stylesheet_directory() . '/inc/acf-pages.php';
 require_once get_stylesheet_directory() . '/inc/acf-home.php';
+require_once get_stylesheet_directory() . '/inc/home-text.php';
 require_once get_stylesheet_directory() . '/inc/interventi-evidenza.php';
 require_once get_stylesheet_directory() . '/inc/relationship-cleanup.php';
 require_once get_stylesheet_directory() . '/inc/admin-colors.php';

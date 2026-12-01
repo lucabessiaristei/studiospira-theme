@@ -65,6 +65,7 @@ add_action('acf/init', function() {
                 'required' => 0,
                 'tabs'     => 'visual',
                 'media_upload' => 0,
+                'toolbar'  => 'solo_grassetto', // only bold, see inc/home-text.php
             ],
             [
                 'key'      => 'field_home_testo_2',
@@ -74,6 +75,7 @@ add_action('acf/init', function() {
                 'required' => 0,
                 'tabs'     => 'visual',
                 'media_upload' => 0,
+                'toolbar'  => 'solo_grassetto', // only bold, see inc/home-text.php
             ],
         ],
         'location' => [[
