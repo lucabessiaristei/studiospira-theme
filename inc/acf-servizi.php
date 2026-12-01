@@ -188,20 +188,30 @@ add_filter('acf/load_field/key=field_interventi_servizi', function($field) {
     return $field;
 });
 
-// only administrators add or delete servizi; editors can still edit them
+// adding and deleting servizi: administrators and the content editor (Redattore contenuti);
+// a plain editor can still edit them
 add_filter('register_post_type_args', function($args, $post_type) {
     if ($post_type !== 'servizi') return $args;
     $args['capability_type'] = 'post';
     $args['map_meta_cap']    = true;
     $args['capabilities']    = [
-        'create_posts'           => 'manage_options',
-        'delete_posts'           => 'manage_options',
-        'delete_published_posts' => 'manage_options',
-        'delete_others_posts'    => 'manage_options',
-        'delete_private_posts'   => 'manage_options',
+        'create_posts'           => 'sp_manage_servizi',
+        'delete_posts'           => 'sp_manage_servizi',
+        'delete_published_posts' => 'sp_manage_servizi',
+        'delete_others_posts'    => 'sp_manage_servizi',
+        'delete_private_posts'   => 'sp_manage_servizi',
     ];
     return $args;
 }, 10, 2);
+
+// sp_manage_servizi isn't stored in any role: checked at runtime
+add_filter('user_has_cap', function($allcaps, $caps, $args, $user) {
+    if (in_array('sp_manage_servizi', $caps, true)) {
+        $allcaps['sp_manage_servizi'] = !empty($allcaps['manage_options'])
+            || in_array('sp_content_editor', (array) $user->roles, true);
+    }
+    return $allcaps;
+}, 10, 4);
 
 // --- Example interventi on the Servizi page (up to 3 per phase) ----------------
 // one relationship field per phase, stored on the Servizi page

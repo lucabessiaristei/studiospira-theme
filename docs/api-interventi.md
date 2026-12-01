@@ -240,8 +240,9 @@ Books and publications. Not translated as posts: English in `_en` fields.
 
 - Check before creating: search the endpoint first to avoid duplicates.
 - New interventi go in as `draft`; publish only after review.
-- Existing interventi, articoli, pubblicazioni, destinazioni d'uso and media
-  are test content and can be replaced or deleted. Servizi stay.
+- All existing content (interventi, articoli, pubblicazioni, servizi,
+  destinazioni d'uso, media) is real: don't replace or delete anything unless
+  you're explicitly asked to.
 
 ## Deleting
 
