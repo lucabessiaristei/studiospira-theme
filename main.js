@@ -157,7 +157,7 @@
     var container = root.querySelector('.lightbox__container');
     var track     = root.querySelector('.lightbox__track');
 
-    // md+: arrow crossfade; below md: infinite drag scroller
+    // md+: arrow crossfade (loops); below md: swipe scroller from first to last photo
     var mqMobile = window.matchMedia('(max-width: 767.98px)');
 
     var groups = {};
@@ -180,7 +180,6 @@
     var currentGroup = null;
     var currentIndex = 0;
     var activePos    = 0;
-    var scrollTimer  = null;
 
     function items() {
         return currentGroup === null ? [] : groups[currentGroup];
@@ -216,20 +215,12 @@
         preload((currentIndex - 1 + list.length) % list.length);
     }
 
-    // --- scroller infinito, sotto md ---
+    // --- swipe scroller, below md: from the first photo to the last, no loop ---
 
-    // [...all, ...all, ...all]: the middle copy is the real one; once a swipe settles in an
-    // outer copy it jumps back to the middle, so a swipe never ends at the scroller's edge
-    // (at the edge iOS's bounce swallowed the jump and the loop stopped going backwards)
     function buildTrack() {
-        var list = items();
-        var slides = list.length > 1
-            ? list.concat(list, list)
-            : list;
-
         track.innerHTML = '';
 
-        slides.forEach(function (item) {
+        items().forEach(function (item) {
             var slide = document.createElement('div');
             var img   = document.createElement('img');
 
@@ -244,16 +235,8 @@
     }
 
     function positionTrack() {
-        var n = items().length;
-        shownPos = currentIndex + (n > 1 ? n : 0);
+        shownPos = currentIndex;
         track.scrollLeft = shownPos * track.clientWidth;
-    }
-
-    // track position (clones included) -> photo index
-    function posToIndex(pos) {
-        var n = items().length;
-        if (n < 2) return 0;
-        return ((pos % n) + n) % n;
     }
 
     // counter follows the swipe: switches once the next photo fills 60% of the screen
@@ -268,36 +251,17 @@
         while (x - shownPos >= COUNTER_SWITCH) shownPos++;
         while (shownPos - x >= COUNTER_SWITCH) shownPos--;
 
-        currentIndex = posToIndex(shownPos);
-        setCounter();
-    }
-
-    // CSS snap stops on one photo per swipe; once still, an outer copy is swapped for the middle one
-    function onTrackSettled() {
-        var n     = items().length;
-        var width = track.clientWidth;
-
-        if (n < 2 || !width || dragging) return;
-
-        var pos = Math.round(track.scrollLeft / width);
-        var real = posToIndex(pos) + n;
-
-        if (real !== pos) track.scrollLeft = real * width;
-
-        shownPos = real;
-        currentIndex = real - n;
+        shownPos = Math.max(0, Math.min(items().length - 1, shownPos));
+        currentIndex = shownPos;
         setCounter();
     }
 
     function slideTo(pos) {
+        pos = Math.max(0, Math.min(items().length - 1, pos));
         track.scrollTo({ left: pos * track.clientWidth, behavior: 'smooth' });
     }
 
-    track.addEventListener('scroll', function () {
-        updateLiveCounter();
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(onTrackSettled, 140);
-    });
+    track.addEventListener('scroll', updateLiveCounter);
 
     // touch scrolls natively; this adds mouse/pen drag
     var dragging   = false;
