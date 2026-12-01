@@ -1,0 +1,38 @@
+// WordPress admin bar (logged-in users only) moved to the bottom of the screen,
+// so it doesn't cover the fixed header. WP's top spacing is turned off in functions.php.
+
+$admin-bar-height: 32px;
+$admin-bar-height-mobile: 46px; // WP switches at 782px
+
+.admin-bar {
+    padding-bottom: calc(#{$admin-bar-height} + env(safe-area-inset-bottom));
+
+    @media screen and (max-width: 782px) {
+        padding-bottom: calc(#{$admin-bar-height-mobile} + env(safe-area-inset-bottom));
+    }
+
+    #wpadminbar {
+        position: fixed; // WP makes it scroll away below 600px
+        top: auto;
+        bottom: 0;
+        padding-bottom: env(safe-area-inset-bottom);
+
+        // dropdowns open upwards
+        .menupop .ab-sub-wrapper {
+            top: auto;
+            bottom: 100%;
+        }
+
+        // nested flyouts open sideways, lined up with their item's bottom
+        .ab-submenu .ab-sub-wrapper {
+            bottom: 0;
+            margin-top: 0;
+        }
+    }
+
+    // the lightbox and the mobile menu cover the whole screen
+    &.lightbox-open #wpadminbar,
+    &:has(#masthead.menu-is-open) #wpadminbar {
+        display: none;
+    }
+}

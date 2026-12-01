@@ -165,6 +165,7 @@ h5 {
 @import "servizi";
 @import "contatti";
 @import "footer";
+@import "admin-bar";
 
 // Sticky desktop column. Defined after the imports because it needs $header-height;
 // main.js adds .no-sticky when the column is taller than the viewport.
