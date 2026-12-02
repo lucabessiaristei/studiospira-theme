@@ -47,11 +47,11 @@ else
     [[ -n "$deleted" ]] && printf 'Deleted in git, NOT removed from the server (do it by hand):\n%s\n' "$deleted"
 fi
 
+(( ${#files[@]} )) || { echo "Nothing to deploy."; exit 0; }
+
 if [[ -n "$(git status --porcelain -- "${files[@]}" 2>/dev/null)" ]]; then
     echo "Uncommitted changes in files to deploy: commit them first."; git status --short -- "${files[@]}"; exit 1
 fi
-
-(( ${#files[@]} )) || { echo "Nothing to deploy."; exit 0; }
 
 # helpers first, then the rest of inc/, then templates: each file only needs what's already up
 sorted=$(printf '%s\n' "${files[@]}" | sort -u \
