@@ -44,10 +44,9 @@ else
         files+=(dist/style.css dist/main.css)
     fi
     deleted=$(git diff --name-only --diff-filter=D "$last" HEAD | while read -r f; do is_runtime "$f" && echo "$f"; done || true)
-    [[ -n "$deleted" ]] && printf 'Deleted in git, NOT removed from the server (do it by hand):\n%s\n' "$deleted"
 fi
 
-(( ${#files[@]} )) || { echo "Nothing to deploy."; exit 0; }
+(( ${#files[@]} )) || [[ -n "${deleted:-}" ]] || { echo "Nothing to deploy."; exit 0; }
 
 if [[ -n "$(git status --porcelain -- "${files[@]}" 2>/dev/null)" ]]; then
     echo "Uncommitted changes in files to deploy: commit them first."; git status --short -- "${files[@]}"; exit 1
@@ -58,6 +57,7 @@ sorted=$(printf '%s\n' "${files[@]}" | sort -u \
     | awk '{print ($0 == "inc/template-tags.php" ? 0 : /^inc\// ? 1 : 2) "\t" $0}' | sort | cut -f2)
 
 echo "Files for prod:"; echo "$sorted" | sed 's/^/  /'
+[[ -n "${deleted:-}" ]] && { echo "To delete on prod:"; echo "$deleted" | sed 's/^/  /'; }
 (( DRY )) && exit 0
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -75,6 +75,17 @@ while IFS= read -r f; do
     done
     if (( ok )); then echo "  ok  $f"; else echo "  FAILED  $f"; fail=1; fi
 done <<< "$sorted"
+
+# files deleted in git go after the uploads, so nothing still points to them
+if [[ -n "${deleted:-}" ]]; then
+    while IFS= read -r f; do
+        for try in 1 2 3; do
+            "${CURL[@]}" -o /dev/null -Q "DELE studiospira-theme/$f" "ftp://$HOST/" 2>/dev/null && break
+            sleep 2
+        done
+        if "${CURL[@]}" -o /dev/null "$BASE/$f" 2>/dev/null; then echo "  NOT DELETED  $f"; fail=1; else echo "  deleted  $f"; fi
+    done <<< "$deleted"
+fi
 
 if (( fail )); then echo "Some files did not verify: prod may be half-updated."; exit 1; fi
 (( $# )) || git rev-parse HEAD > "$LAST_FILE"
