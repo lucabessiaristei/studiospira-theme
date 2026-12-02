@@ -37,6 +37,25 @@ add_action('template_redirect', function() {
     }
 }, 1); // before redirect_canonical
 
+// Old links with the Italian prefix (/it/, /it/interventi/…): Italian is the default
+// language and has no prefix, and Polylang only redirects the ones it can match to a
+// page. Any /it/… address that doesn't exist goes to the same address without /it.
+add_action('template_redirect', function() {
+    if (!is_404() || !function_exists('pll_default_language')) return;
+
+    $default = pll_default_language();
+    $path    = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    $base    = rtrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/');
+
+    if (!preg_match('#^' . preg_quote($base . '/' . $default, '#') . '(/.*)?$#', $path, $m)) return;
+
+    $target = home_url($m[1] ?? '/');
+    if (!empty($_SERVER['QUERY_STRING'])) $target .= '?' . $_SERVER['QUERY_STRING'];
+
+    wp_safe_redirect($target, 301);
+    exit;
+}, 1);
+
 // --- SEO fields -------------------------------------------------------------------
 // meta title/description per page and intervento; archive fields under
 // Interventi > SEO elenco
