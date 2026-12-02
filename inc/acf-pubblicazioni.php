@@ -111,10 +111,10 @@ add_action('acf/init', function() {
                 'type'          => 'radio',
                 'required'      => 0,
                 'choices'       => [
-                    'acquisto' => 'Acquisto',
+                    'link'     => 'Link',
                     'download' => 'Download',
                 ],
-                'default_value' => 'acquisto',
+                'default_value' => 'link',
                 'layout'        => 'horizontal',
                 'allow_null'    => 1,
             ],
@@ -125,7 +125,7 @@ add_action('acf/init', function() {
                 'type'             => 'url',
                 'required'         => 0,
                 'conditional_logic'=> [[
-                    ['field' => 'field_pubblicazioni_tipo_url', 'operator' => '==', 'value' => 'acquisto'],
+                    ['field' => 'field_pubblicazioni_tipo_url', 'operator' => '==', 'value' => 'link'],
                 ]],
             ],
             [

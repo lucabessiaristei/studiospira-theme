@@ -226,16 +226,16 @@ Books and publications. Not translated as posts: English in `_en` fields.
     "pagine": 240,
     "info": "Saggio di …, pp. 45–60",
     "info_en": "Essay by …, pp. 45–60",
-    "tipo_url": "acquisto",
+    "tipo_url": "link",
     "url": "https://…"
   }
 }
 ```
 
 - `copertina`: attachment ID, portrait (about 5:7).
-- `tipo_url`: `acquisto` (shop page, set `url`), `download` (set `file`:
-  attachment ID of a PDF or text document uploaded to `/media`) or empty, with
-  no link.
+- `tipo_url`: `link` (any web page, e.g. a shop or a publisher page: set
+  `url`), `download` (set `file`: attachment ID of a PDF or text document
+  uploaded to `/media`) or empty, with no link.
 - `menu_order`: display order.
 
 ## Rules

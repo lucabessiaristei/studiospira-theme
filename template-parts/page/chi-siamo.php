@@ -185,7 +185,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                                     <div class="chi-siamo__pubblicazione-cta dark position-md-absolute bottom-0 w-100">
                                         <a href="<?php echo esc_url($p_url); ?>" class="sp-btn w-100 justify-content-center"
                                             <?php echo $p_link_attrs; ?>>
-                                            <span class="sp-btn__label"><?php echo esc_html($p_dl ? pll__('Scarica') : pll__('Compra')); ?></span><?php if (!$p_dl) echo sp_new_tab_hint(); ?>
+                                            <span class="sp-btn__label"><?php echo esc_html($p_dl ? pll__('Download') : pll__('Apri link')); ?></span><?php if (!$p_dl) echo sp_new_tab_hint(); ?>
                                         </a>
                                     </div>
                                 <?php endif; ?>
