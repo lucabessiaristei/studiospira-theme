@@ -122,3 +122,17 @@ function sp_banner_image($image) {
         'fetchpriority' => 'high',
     ]);
 }
+
+// Files allowed in the "Download" field of articoli and pubblicazioni
+const SP_DOWNLOAD_MIME_TYPES = 'pdf,doc,docx,odt,rtf,txt';
+
+// Link of an articolo / pubblicazione: the uploaded file when "Download" is chosen,
+// otherwise the URL field (also the fallback for downloads saved before the file field existed)
+function sp_link_url($post_id) {
+    if (get_field('tipo_url', $post_id) === 'download') {
+        $file = get_field('file', $post_id);
+        if (is_array($file)) $file = $file['ID'] ?? 0;
+        if (is_numeric($file) && $file && ($url = wp_get_attachment_url((int) $file))) return $url;
+    }
+    return get_field('url', $post_id);
+}

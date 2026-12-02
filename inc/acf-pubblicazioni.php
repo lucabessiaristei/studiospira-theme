@@ -125,7 +125,21 @@ add_action('acf/init', function() {
                 'type'             => 'url',
                 'required'         => 0,
                 'conditional_logic'=> [[
-                    ['field' => 'field_pubblicazioni_tipo_url', 'operator' => '!=empty'],
+                    ['field' => 'field_pubblicazioni_tipo_url', 'operator' => '==', 'value' => 'acquisto'],
+                ]],
+            ],
+            [
+                'key'               => 'field_pubblicazioni_file',
+                'name'              => 'file',
+                'label'             => 'File',
+                'type'              => 'file',
+                'required'          => 1,
+                'return_format'     => 'id',
+                'library'           => 'all',
+                'mime_types'        => SP_DOWNLOAD_MIME_TYPES,
+                'instructions'      => 'PDF o documento di testo (doc, docx, odt, rtf, txt).',
+                'conditional_logic' => [[
+                    ['field' => 'field_pubblicazioni_tipo_url', 'operator' => '==', 'value' => 'download'],
                 ]],
             ],
         ],

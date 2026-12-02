@@ -196,9 +196,10 @@ body text. Not translated as posts: English title in `titolo_en`.
 }
 ```
 
-- `url` is required.
-- `tipo_url`: `esterno` (web page) or `download` (a file: upload it to
-  `/media` first and use its `source_url`).
+- `tipo_url`: `esterno` (web page, set `url`) or `download` (set `file`).
+- `url`: required for `esterno`.
+- `file`: required for `download`. Attachment ID of a PDF or text document
+  (pdf, doc, docx, odt, rtf, txt): upload it to `/media` first and use its `id`.
 
 Link articles to an intervento with its `acf.articoli`.
 
@@ -232,8 +233,9 @@ Books and publications. Not translated as posts: English in `_en` fields.
 ```
 
 - `copertina`: attachment ID, portrait (about 5:7).
-- `tipo_url`: `acquisto` (shop page), `download` (file uploaded to `/media`,
-  use its `source_url`) or empty with no `url`.
+- `tipo_url`: `acquisto` (shop page, set `url`), `download` (set `file`:
+  attachment ID of a PDF or text document uploaded to `/media`) or empty, with
+  no link.
 - `menu_order`: display order.
 
 ## Rules

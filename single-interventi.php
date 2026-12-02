@@ -45,7 +45,7 @@ $galleria     = sp_intervento_galleria();
                         <div class="intervento__articoli mt-b mt-lg-f">
                             <h6 class="secondary-font fs-mono-body-small mb-2 mb-lg-3 text-accent"><?php pll_e('Articoli'); ?></h6>
                             <?php foreach ($articoli as $aid) :
-                                $a_url = get_field('url', $aid);
+                                $a_url = sp_link_url($aid);
                                 $a_dl  = (get_field('tipo_url', $aid) === 'download');
                             ?>
                                 <div class="intervento__articolo py-3 d-flex justify-content-between align-items-center gap-3 border-bottom">

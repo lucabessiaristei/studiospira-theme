@@ -20,13 +20,6 @@ add_action('acf/init', function() {
                 'instructions' => "Se vuoto, sul sito inglese viene mostrato il titolo italiano.",
             ],
             [
-                'key'      => 'field_articoli_url',
-                'name'     => 'url',
-                'label'    => 'URL',
-                'type'     => 'url',
-                'required' => 1,
-            ],
-            [
                 'key'           => 'field_articoli_tipo_url',
                 'name'          => 'tipo_url',
                 'label'         => 'Tipo link',
@@ -39,6 +32,30 @@ add_action('acf/init', function() {
                 'default_value' => 'esterno',
                 'layout'        => 'horizontal',
                 'allow_null'    => 0,
+            ],
+            [
+                'key'               => 'field_articoli_url',
+                'name'              => 'url',
+                'label'             => 'URL',
+                'type'              => 'url',
+                'required'          => 1,
+                'conditional_logic' => [[
+                    ['field' => 'field_articoli_tipo_url', 'operator' => '!=', 'value' => 'download'],
+                ]],
+            ],
+            [
+                'key'               => 'field_articoli_file',
+                'name'              => 'file',
+                'label'             => 'File',
+                'type'              => 'file',
+                'required'          => 1,
+                'return_format'     => 'id',
+                'library'           => 'all',
+                'mime_types'        => SP_DOWNLOAD_MIME_TYPES,
+                'instructions'      => 'PDF o documento di testo (doc, docx, odt, rtf, txt).',
+                'conditional_logic' => [[
+                    ['field' => 'field_articoli_tipo_url', 'operator' => '==', 'value' => 'download'],
+                ]],
             ],
         ],
         'location' => [[

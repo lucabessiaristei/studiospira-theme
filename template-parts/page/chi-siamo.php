@@ -80,7 +80,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                 <h3 class="section-label pb-3 d-flex align-items-center"><?php pll_e('Articoli'); ?></h3>
                 <div class="intervento__articoli pt-4 pt-lg-5 border-top">
                     <?php foreach ($articoli as $aid) :
-                        $a_url = get_field('url', $aid);
+                        $a_url = sp_link_url($aid);
                         $a_dl  = (get_field('tipo_url', $aid) === 'download');
                     ?>
                         <div class="intervento__articolo py-3 d-flex justify-content-between align-items-center gap-3 border-bottom">
@@ -107,7 +107,7 @@ $pubblicazioni  = sp_published_ids(get_field('pubblicazioni'));   // relationshi
                         $p_anno        = get_field('anno', $pid);
                         $p_isbn        = get_field('isbn', $pid);
                         $p_pagine      = get_field('pagine', $pid);
-                        $p_url         = get_field('url', $pid);
+                        $p_url         = sp_link_url($pid);
                         $p_dl          = (get_field('tipo_url', $pid) === 'download');
                     ?>
                         <?php $p_link_attrs = $p_dl ? 'download' : 'target="_blank" rel="noopener"'; ?>
