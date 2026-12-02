@@ -70,7 +70,7 @@ add_action('init', function() {
         'Foto successiva',
         'Interventi di restauro e recupero',
         'Posizione',
-        'Download',
+        'Scarica',
         'Servizio',
         'Servizi',
         'Team',
