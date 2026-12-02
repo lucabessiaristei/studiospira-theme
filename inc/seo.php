@@ -445,3 +445,30 @@ add_action('wp_head', function() {
 add_action('wp_head', function() {
     echo '<meta name="google-site-verification" content="QXwiGhm4sf3uoWMWRq6CLVl0ueiNkAKjMSnd1EzNIEM" />' . "\n";
 }, 1);
+
+// --- Favicons ------------------------------------------------------------------------
+// From the theme (assets/favicons/), not from the Site Icon setting: the SVG alone
+// isn't enough for iPhone (needs PNG on a solid background) and for /favicon.ico.
+// Google picks the 48/96 px PNGs (it wants multiples of 48).
+
+remove_action('wp_head', 'wp_site_icon', 99);
+
+add_action('wp_head', function() {
+    $dir = get_stylesheet_directory_uri() . '/assets/favicons/';
+    printf('<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url($dir . 'favicon.svg'));
+    foreach ([48, 96, 192] as $size) {
+        printf('<link rel="icon" href="%s" sizes="%2$dx%2$d" type="image/png">' . "\n", esc_url($dir . "favicon-$size.png"), $size);
+    }
+    printf('<link rel="apple-touch-icon" href="%s" sizes="180x180">' . "\n", esc_url($dir . 'apple-touch-icon.png'));
+}, 2);
+
+// /favicon.ico: WordPress would redirect it to the Site Icon (an SVG)
+add_action('do_faviconico', function() {
+    $file = get_stylesheet_directory() . '/assets/favicons/favicon.ico';
+    if (!is_readable($file)) return;
+    header('Content-Type: image/x-icon');
+    header('Cache-Control: public, max-age=604800');
+    header('Content-Length: ' . filesize($file));
+    readfile($file);
+    exit;
+}, 1);
