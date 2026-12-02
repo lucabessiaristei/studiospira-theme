@@ -327,3 +327,8 @@ add_action('wp_head', function() {
         echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => [$org, $site]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
     }
 }, 1);
+
+// Google Search Console ownership check for www.studiospira.it
+add_action('wp_head', function() {
+    echo '<meta name="google-site-verification" content="QXwiGhm4sf3uoWMWRq6CLVl0ueiNkAKjMSnd1EzNIEM" />' . "\n";
+}, 1);
