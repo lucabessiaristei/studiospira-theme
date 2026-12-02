@@ -48,12 +48,12 @@ fi
 
 (( ${#files[@]} )) || [[ -n "${deleted:-}" ]] || { echo "Nothing to deploy."; exit 0; }
 
-if [[ -n "$(git status --porcelain -- "${files[@]}" 2>/dev/null)" ]]; then
+if (( ${#files[@]} )) && [[ -n "$(git status --porcelain -- "${files[@]}" 2>/dev/null)" ]]; then
     echo "Uncommitted changes in files to deploy: commit them first."; git status --short -- "${files[@]}"; exit 1
 fi
 
 # helpers first, then the rest of inc/, then templates: each file only needs what's already up
-sorted=$(printf '%s\n' "${files[@]}" | sort -u \
+sorted=$( (( ${#files[@]} )) && printf '%s\n' "${files[@]}" | sort -u \
     | awk '{print ($0 == "inc/template-tags.php" ? 0 : /^inc\// ? 1 : 2) "\t" $0}' | sort | cut -f2)
 
 echo "Files for prod:"; echo "$sorted" | sed 's/^/  /'
@@ -64,6 +64,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fail=0
 # the host's FTP proxy drops a transfer now and then: up to 3 tries per file
 while IFS= read -r f; do
+    [[ -n "$f" ]] || continue
     ok=0
     for try in 1 2 3; do
         if "${CURL[@]}" --ftp-create-dirs -T "$f" "$BASE/$f" 2>/dev/null \
