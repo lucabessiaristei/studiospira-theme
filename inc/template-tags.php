@@ -86,8 +86,9 @@ add_filter('wp_robots', function($robots) {
     return $robots;
 });
 
+// canonical of the Interventi list, filtered or not (WP only prints one on single pages)
 add_action('wp_head', function() {
-    if (sp_is_filtered_interventi()) {
+    if (is_post_type_archive('interventi')) {
         echo '<link rel="canonical" href="' . esc_url(get_post_type_archive_link('interventi')) . '">' . "\n";
     }
 });

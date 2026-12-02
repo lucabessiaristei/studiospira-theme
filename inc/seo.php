@@ -19,6 +19,51 @@ add_filter('wp_sitemaps_add_provider', function($provider, $name) {
     return $name === 'users' ? false : $provider;
 }, 10, 2);
 
+// privacy policy (both languages) stays reachable but isn't suggested to search engines
+add_filter('wp_sitemaps_posts_query_args', function($args, $post_type) {
+    if ($post_type !== 'page') return $args;
+    $privacy = (int) get_option('wp_page_for_privacy_policy');
+    if (!$privacy) return $args;
+    $ids = function_exists('pll_get_post_translations') ? array_values(pll_get_post_translations($privacy)) : [];
+    $args['post__not_in'] = array_merge($args['post__not_in'] ?? [], $ids ?: [$privacy]);
+    return $args;
+}, 10, 2);
+
+// plain XML: browsers dropped XSLT and show a warning instead of the styled list
+add_filter('wp_sitemaps_stylesheet_url', '__return_false');
+add_filter('wp_sitemaps_stylesheet_index_url', '__return_false');
+
+// the Interventi list (/interventi/, /en/interventi/): core sitemaps skip archives
+add_action('init', function() {
+    if (!function_exists('wp_register_sitemap_provider') || !class_exists('WP_Sitemaps_Provider')) return;
+
+    wp_register_sitemap_provider('archives', new class extends WP_Sitemaps_Provider {
+        public function __construct() {
+            $this->name        = 'archives';
+            $this->object_type = 'archive';
+        }
+
+        public function get_url_list($page_num, $object_subtype = '') {
+            if ($page_num > 1) return [];
+            $langs = function_exists('pll_languages_list') ? pll_languages_list() : [''];
+            $default = function_exists('pll_default_language') ? pll_default_language() : '';
+            // Polylang serves one sitemap per language: list only that language's address
+            $current = function_exists('pll_current_language') ? pll_current_language() : '';
+            if ($current) $langs = [$current];
+            $list = [];
+            foreach ($langs as $lang) {
+                $path = ($lang && $lang !== $default) ? '/' . $lang . '/interventi/' : '/interventi/';
+                $list[] = ['loc' => home_url($path)];
+            }
+            return $list;
+        }
+
+        public function get_max_num_pages($object_subtype = '') {
+            return 1;
+        }
+    });
+});
+
 // --- Pages outside the site ------------------------------------------------------
 // noindex on articoli and pubblicazioni; author pages redirect home
 
