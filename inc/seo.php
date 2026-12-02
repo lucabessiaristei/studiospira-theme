@@ -37,20 +37,88 @@ add_action('template_redirect', function() {
     }
 }, 1); // before redirect_canonical
 
-// Old links with the Italian prefix (/it/, /it/interventi/…): Italian is the default
-// language and has no prefix, and Polylang only redirects the ones it can match to a
-// page. Any /it/… address that doesn't exist goes to the same address without /it.
+// --- Old site addresses -------------------------------------------------------------
+// The previous site was Joomla: /index.php/it/lavori/item/551-…, /index.php/en/projects,
+// /component/users/?view=login…, and an even older one with progetti.php & co.
+// Any of these that now gives 404 is sent (301) to the closest page, in its language.
+// Italian has no prefix: other old /it/… addresses go to the same address without /it.
+
+const SP_LEGACY_SECTIONS = [
+    'lavori'          => 'interventi',
+    'projects'        => 'interventi',
+    'gare'            => 'interventi',
+    'competitions'    => 'interventi',
+    'concorsi'        => 'interventi',
+    'progetti'        => 'interventi',
+    'realizzazioni'   => 'interventi',
+    'sicurezza'       => 'servizi',
+    'site-safety'     => 'servizi',
+    'pubblicazioni'   => 'chi-siamo',
+    'publications'    => 'chi-siamo',
+    'chi_siamo'       => 'chi-siamo',
+    'dove_siamo'      => 'contatti',
+    'privacy-cookies' => 'privacy-policy',
+    'component'       => 'home',
+    'main'            => 'home',
+];
+
+// Italian slug of a page -> its URL in $lang
+function sp_legacy_page_url($slug, $lang) {
+    $page = get_page_by_path($slug);
+    if (!$page) return '';
+    if (function_exists('pll_get_post')) {
+        $page_id = pll_get_post($page->ID, $lang) ?: $page->ID;
+        return get_permalink($page_id);
+    }
+    return get_permalink($page);
+}
+
+function sp_legacy_redirect_target($path, $query) {
+    $base = rtrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/');
+    if ($base !== '' && strpos($path, $base) === 0) $path = substr($path, strlen($base));
+
+    $path  = preg_replace('#^/index\.php(?=/|$)#', '', $path);
+    $parts = array_values(array_filter(explode('/', $path), 'strlen'));
+
+    $default = function_exists('pll_default_language') ? pll_default_language() : 'it';
+    $langs   = function_exists('pll_languages_list') ? pll_languages_list() : [$default];
+    $lang    = $default;
+    $had_default_prefix = false;
+    if ($parts && in_array($parts[0], $langs, true)) {
+        $lang = array_shift($parts);
+        $had_default_prefix = ($lang === $default);
+    }
+
+    $home = function_exists('pll_home_url') ? pll_home_url($lang) : home_url('/');
+    if (!$parts) return $home;
+
+    // progetti_sx.php -> progetti
+    $section = strtolower(preg_replace('#(_sx)?\.php$#', '', $parts[0]));
+
+    if (isset(SP_LEGACY_SECTIONS[$section])) {
+        $to = SP_LEGACY_SECTIONS[$section];
+        if ($to === 'home') return $home;
+        if ($to === 'interventi') {
+            return $lang === $default ? home_url('/interventi/') : home_url('/' . $lang . '/interventi/');
+        }
+        return sp_legacy_page_url($to, $lang) ?: $home;
+    }
+
+    if ($had_default_prefix) {
+        return home_url('/' . implode('/', $parts) . '/') . ($query !== '' ? '?' . $query : '');
+    }
+
+    return '';
+}
+
 add_action('template_redirect', function() {
-    if (!is_404() || !function_exists('pll_default_language')) return;
+    if (!is_404()) return;
 
-    $default = pll_default_language();
-    $path    = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-    $base    = rtrim((string) parse_url(home_url('/'), PHP_URL_PATH), '/');
-
-    if (!preg_match('#^' . preg_quote($base . '/' . $default, '#') . '(/.*)?$#', $path, $m)) return;
-
-    $target = home_url($m[1] ?? '/');
-    if (!empty($_SERVER['QUERY_STRING'])) $target .= '?' . $_SERVER['QUERY_STRING'];
+    $target = sp_legacy_redirect_target(
+        (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH),
+        (string) ($_SERVER['QUERY_STRING'] ?? '')
+    );
+    if (!$target) return;
 
     wp_safe_redirect($target, 301);
     exit;
