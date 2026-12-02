@@ -62,13 +62,18 @@ echo "Files for prod:"; echo "$sorted" | sed 's/^/  /'
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fail=0
+# the host's FTP proxy drops a transfer now and then: up to 3 tries per file
 while IFS= read -r f; do
-    "${CURL[@]}" --ftp-create-dirs -T "$f" "$BASE/$f"
-    if "${CURL[@]}" -o "$tmp/check" "$BASE/$f" && cmp -s "$f" "$tmp/check"; then
-        echo "  ok  $f"
-    else
-        echo "  FAILED  $f"; fail=1
-    fi
+    ok=0
+    for try in 1 2 3; do
+        if "${CURL[@]}" --ftp-create-dirs -T "$f" "$BASE/$f" 2>/dev/null \
+            && "${CURL[@]}" -o "$tmp/check" "$BASE/$f" 2>/dev/null \
+            && cmp -s "$f" "$tmp/check"; then
+            ok=1; break
+        fi
+        sleep 2
+    done
+    if (( ok )); then echo "  ok  $f"; else echo "  FAILED  $f"; fail=1; fi
 done <<< "$sorted"
 
 if (( fail )); then echo "Some files did not verify: prod may be half-updated."; exit 1; fi
